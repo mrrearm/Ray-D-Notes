@@ -1,0 +1,1159 @@
+﻿2026-11-30T15:10:22.4706240Z Current runner version: '2.338.2'
+2026-11-30T15:10:22.4725776Z ##[group]Runner Image Provisioner
+2026-11-30T15:10:22.4726506Z Hosted Compute Agent
+2026-11-30T15:10:22.4726971Z Version: 20261111.635
+2026-11-30T15:10:22.4727464Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T15:10:22.4728050Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T15:10:22.4728601Z Worker ID: {c2e7298c-2eaf-4a7d-a4ea-961bd77ee096}
+2026-11-30T15:10:22.4729134Z Region: centralus
+2026-11-30T15:10:22.4729589Z Cloud: Azure
+2026-11-30T15:10:22.4730054Z ##[endgroup]
+2026-11-30T15:10:22.4731121Z ##[group]Operating System
+2026-11-30T15:10:22.4732026Z Ubuntu
+2026-11-30T15:10:22.4732512Z 26.04.1
+2026-11-30T15:10:22.4733321Z LTS
+2026-11-30T15:10:22.4733736Z ##[endgroup]
+2026-11-30T15:10:22.4734203Z ##[group]Runner Image
+2026-11-30T15:10:22.4734737Z Image: ubuntu-26.04
+2026-11-30T15:10:22.4735174Z Version: 20261122.9.1
+2026-11-30T15:10:22.4736186Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T15:10:22.4737350Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T15:10:22.4738114Z ##[endgroup]
+2026-11-30T15:10:22.4739059Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T15:10:22.4741055Z Contents: write
+2026-11-30T15:10:22.4741830Z Metadata: read
+2026-11-30T15:10:22.4742372Z ##[endgroup]
+2026-11-30T15:10:22.4744362Z Secret source: Actions
+2026-11-30T15:10:22.4745099Z Cache mode: write
+2026-11-30T15:10:22.4745760Z Prepare workflow directory
+2026-11-30T15:10:22.4999565Z Prepare all required actions
+2026-11-30T15:10:22.5038902Z Getting action download info
+2026-11-30T15:10:22.7803060Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T15:10:22.8471048Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-11-30T15:10:22.9224569Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-11-30T15:10:23.4529479Z Download action repository 'android-actions/setup-android@v3' (SHA:9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407)
+2026-11-30T15:10:23.7699636Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T15:10:23.8722139Z Download action repository 'softprops/action-gh-release@v2' (SHA:3bb12739c298aeb8a4eeaf626c5b8d85266b0e65)
+2026-11-30T15:10:24.2829781Z Complete job name: Build Ray D Notes Android APK
+2026-11-30T15:10:24.3595331Z ##[group]Run actions/checkout@v4
+2026-11-30T15:10:24.3596451Z with:
+2026-11-30T15:10:24.3597147Z   repository: mrrearm/Ray-D-Notes
+2026-11-30T15:10:24.3603566Z   token: ***
+2026-11-30T15:10:24.3604282Z   ssh-strict: true
+2026-11-30T15:10:24.3604986Z   ssh-user: git
+2026-11-30T15:10:24.3605705Z   persist-credentials: true
+2026-11-30T15:10:24.3606478Z   clean: true
+2026-11-30T15:10:24.3607177Z   sparse-checkout-cone-mode: true
+2026-11-30T15:10:24.3608038Z   fetch-depth: 1
+2026-11-30T15:10:24.3608748Z   fetch-tags: false
+2026-11-30T15:10:24.3609452Z   show-progress: true
+2026-11-30T15:10:24.3610172Z   lfs: false
+2026-11-30T15:10:24.3610864Z   submodules: false
+2026-11-30T15:10:24.3611722Z   set-safe-directory: true
+2026-11-30T15:10:24.3612529Z   allow-unsafe-pr-checkout: false
+2026-11-30T15:10:24.3613523Z ##[endgroup]
+2026-11-30T15:10:24.5938596Z Syncing repository: mrrearm/Ray-D-Notes
+2026-11-30T15:10:24.5941346Z ##[group]Getting Git version info
+2026-11-30T15:10:24.5943164Z Working directory is '/home/runner/work/Ray-D-Notes/Ray-D-Notes'
+2026-11-30T15:10:24.5945261Z [command]/usr/bin/git version
+2026-11-30T15:10:24.5946022Z git version 2.56.1
+2026-11-30T15:10:24.5948700Z ##[endgroup]
+2026-11-30T15:10:24.5955089Z Temporarily overriding HOME='/home/runner/work/_temp/41c31110-fef8-4fbc-b54b-e66cbb86ae8a' before making global git config changes
+2026-11-30T15:10:24.5957213Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T15:10:24.5958977Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Ray-D-Notes/Ray-D-Notes
+2026-11-30T15:10:24.6002123Z Deleting the contents of '/home/runner/work/Ray-D-Notes/Ray-D-Notes'
+2026-11-30T15:10:24.6005661Z ##[group]Initializing the repository
+2026-11-30T15:10:24.6008597Z [command]/usr/bin/git init /home/runner/work/Ray-D-Notes/Ray-D-Notes
+2026-11-30T15:10:24.6079650Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T15:10:24.6081785Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T15:10:24.6083324Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T15:10:24.6084390Z hint: call:
+2026-11-30T15:10:24.6085125Z hint:
+2026-11-30T15:10:24.6085889Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T15:10:24.6086966Z hint:
+2026-11-30T15:10:24.6087950Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T15:10:24.6089757Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T15:10:24.6091119Z hint:
+2026-11-30T15:10:24.6092051Z hint: 	git branch -m <name>
+2026-11-30T15:10:24.6093045Z hint:
+2026-11-30T15:10:24.6094249Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T15:10:24.6095807Z Initialized empty Git repository in /home/runner/work/Ray-D-Notes/Ray-D-Notes/.git/
+2026-11-30T15:10:24.6099348Z [command]/usr/bin/git remote add origin https://github.com/mrrearm/Ray-D-Notes
+2026-11-30T15:10:24.6143224Z ##[endgroup]
+2026-11-30T15:10:24.6144368Z ##[group]Disabling automatic garbage collection
+2026-11-30T15:10:24.6147056Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T15:10:24.6172309Z ##[endgroup]
+2026-11-30T15:10:24.6173551Z ##[group]Setting up auth
+2026-11-30T15:10:24.6177378Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T15:10:24.6204587Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T15:10:24.6556904Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T15:10:24.6583909Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T15:10:24.6802666Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T15:10:24.6829011Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T15:10:24.7011205Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T15:10:24.7041217Z ##[endgroup]
+2026-11-30T15:10:24.7043326Z ##[group]Fetching the repository
+2026-11-30T15:10:24.7049517Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d0644a2a395fecacfa50f00f40c598884d607bad:refs/remotes/origin/main
+2026-11-30T15:10:25.0683418Z From https://github.com/mrrearm/Ray-D-Notes
+2026-11-30T15:10:25.0684532Z  * [new ref]         d0644a2a395fecacfa50f00f40c598884d607bad -> origin/main
+2026-11-30T15:10:25.0686848Z ##[endgroup]
+2026-11-30T15:10:25.0687642Z ##[group]Determining the checkout info
+2026-11-30T15:10:25.0689414Z ##[endgroup]
+2026-11-30T15:10:25.0694697Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T15:10:25.0741211Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T15:10:25.0764942Z ##[group]Checking out the ref
+2026-11-30T15:10:25.0768370Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-30T15:10:25.0835329Z Switched to a new branch 'main'
+2026-11-30T15:10:25.0840531Z branch 'main' set up to track 'origin/main'.
+2026-11-30T15:10:25.0842863Z ##[endgroup]
+2026-11-30T15:10:25.0874917Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T15:10:25.0891969Z d0644a2a395fecacfa50f00f40c598884d607bad
+2026-11-30T15:10:25.1119375Z ##[group]Run actions/setup-node@v4
+2026-11-30T15:10:25.1119822Z with:
+2026-11-30T15:10:25.1120265Z   node-version: 22
+2026-11-30T15:10:25.1120677Z   always-auth: false
+2026-11-30T15:10:25.1121100Z   check-latest: false
+2026-11-30T15:10:25.1123508Z   token: ***
+2026-11-30T15:10:25.1123917Z ##[endgroup]
+2026-11-30T15:10:25.2205346Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-11-30T15:10:25.2208122Z (node:2207) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T15:10:25.2209262Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T15:10:25.2210640Z ##[group]Environment details
+2026-11-30T15:10:25.5644269Z node: v22.23.5
+2026-11-30T15:10:25.5645019Z npm: 10.9.9
+2026-11-30T15:10:25.5645423Z yarn: 1.22.22
+2026-11-30T15:10:25.5646641Z ##[endgroup]
+2026-11-30T15:10:25.5816122Z ##[group]Run actions/setup-java@v4
+2026-11-30T15:10:25.5816616Z with:
+2026-11-30T15:10:25.5817035Z   distribution: temurin
+2026-11-30T15:10:25.5817442Z   java-version: 21
+2026-11-30T15:10:25.5817861Z   java-package: jdk
+2026-11-30T15:10:25.5818269Z   check-latest: false
+2026-11-30T15:10:25.5818677Z   server-id: github
+2026-11-30T15:10:25.5819114Z   server-username: GITHUB_ACTOR
+2026-11-30T15:10:25.5819562Z   server-password: GITHUB_TOKEN
+2026-11-30T15:10:25.5820100Z   overwrite-settings: true
+2026-11-30T15:10:25.5820518Z   job-status: success
+2026-11-30T15:10:25.5822739Z   token: ***
+2026-11-30T15:10:25.5823173Z ##[endgroup]
+2026-11-30T15:10:25.7093171Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-11-30T15:10:25.7099617Z ##[group]Installed distributions
+2026-11-30T15:10:25.7120716Z Resolved Java 21.0.13+2 from tool-cache
+2026-11-30T15:10:25.7121695Z Setting Java 21.0.13+2 as the default
+2026-11-30T15:10:25.7124104Z (node:2238) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T15:10:25.7125214Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T15:10:25.7126140Z Creating toolchains.xml for JDK version 21 from temurin
+2026-11-30T15:10:25.7176580Z Writing to /home/runner/.m2/toolchains.xml
+2026-11-30T15:10:25.7177058Z 
+2026-11-30T15:10:25.7177355Z Java configuration:
+2026-11-30T15:10:25.7177844Z   Distribution: temurin
+2026-11-30T15:10:25.7178353Z   Version: 21.0.13+2
+2026-11-30T15:10:25.7179109Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-30T15:10:25.7179466Z 
+2026-11-30T15:10:25.7180118Z ##[endgroup]
+2026-11-30T15:10:25.7185410Z Creating settings.xml with server-id: github
+2026-11-30T15:10:25.7217565Z Writing to /home/runner/.m2/settings.xml
+2026-11-30T15:10:25.7346377Z ##[group]Run android-actions/setup-android@v3
+2026-11-30T15:10:25.7346908Z with:
+2026-11-30T15:10:25.7347385Z   cmdline-tools-version: 12266719
+2026-11-30T15:10:25.7347882Z   accept-android-sdk-licenses: true
+2026-11-30T15:10:25.7348395Z   log-accepted-android-sdk-licenses: true
+2026-11-30T15:10:25.7348928Z   packages: tools platform-tools
+2026-11-30T15:10:25.7349366Z env:
+2026-11-30T15:10:25.7349901Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-30T15:10:25.7350648Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-30T15:10:25.7351261Z ##[endgroup]
+2026-11-30T15:10:25.8119526Z Found preinstalled sdkmanager in /usr/local/lib/android/sdk/cmdline-tools/latest with following source.properties:
+2026-11-30T15:10:25.8120797Z Pkg.Revision=20.0
+2026-11-30T15:10:25.8121754Z Pkg.Path=cmdline-tools;20.0
+2026-11-30T15:10:25.8122510Z Pkg.Desc=Android SDK Command-line Tools
+2026-11-30T15:10:25.8122927Z 
+2026-11-30T15:10:25.8123501Z Wrong version in preinstalled sdkmanager
+2026-11-30T15:10:25.8124647Z Downloading commandline tools from https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip
+2026-11-30T15:10:26.6093370Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/23668d51-132e-454a-aa04-927236eceb07
+2026-11-30T15:10:27.1934510Z Accepting Android SDK licenses
+2026-11-30T15:10:27.1942166Z [command]/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager --licenses
+2026-11-30T15:10:28.0101211Z Loading local repository...                                                     
+2026-11-30T15:10:28.0102384Z [=========                              ] 25% Loading local repository...       
+2026-11-30T15:10:28.4413860Z [=========                              ] 25% Fetch remote repository...        
+2026-11-30T15:10:28.7644515Z [==========                             ] 26% Fetch remote repository...        
+2026-11-30T15:10:28.7663387Z [============                           ] 31% Fetch remote repository...        
+2026-11-30T15:10:28.7954238Z [============                           ] 32% Fetch remote repository...        
+2026-11-30T15:10:28.7977783Z [=============                          ] 33% Fetch remote repository...        
+2026-11-30T15:10:28.8126768Z [=============                          ] 35% Fetch remote repository...        
+2026-11-30T15:10:28.8131799Z [==============                         ] 36% Fetch remote repository...        
+2026-11-30T15:10:28.8258797Z [==============                         ] 37% Fetch remote repository...        
+2026-11-30T15:10:28.8286862Z [===============                        ] 38% Fetch remote repository...        
+2026-11-30T15:10:28.8387309Z [===============                        ] 39% Fetch remote repository...        
+2026-11-30T15:10:28.8412799Z [================                       ] 40% Fetch remote repository...        
+2026-11-30T15:10:28.8622238Z [================                       ] 41% Fetch remote repository...        
+2026-11-30T15:10:28.8632994Z [================                       ] 42% Fetch remote repository...        
+2026-11-30T15:10:28.8740472Z [=================                      ] 44% Fetch remote repository...        
+2026-11-30T15:10:28.8754528Z [=================                      ] 45% Fetch remote repository...        
+2026-11-30T15:10:28.8864847Z [==================                     ] 46% Fetch remote repository...        
+2026-11-30T15:10:28.8866875Z [==================                     ] 47% Fetch remote repository...        
+2026-11-30T15:10:28.9001244Z [===================                    ] 48% Fetch remote repository...        
+2026-11-30T15:10:28.9004548Z [===================                    ] 49% Fetch remote repository...        
+2026-11-30T15:10:28.9266065Z [====================                   ] 50% Fetch remote repository...        
+2026-11-30T15:10:28.9267106Z [====================                   ] 51% Fetch remote repository...        
+2026-11-30T15:10:28.9476452Z [====================                   ] 53% Fetch remote repository...        
+2026-11-30T15:10:28.9478779Z [=====================                  ] 54% Fetch remote repository...        
+2026-11-30T15:10:28.9600967Z [=====================                  ] 55% Fetch remote repository...        
+2026-11-30T15:10:28.9632235Z [======================                 ] 56% Fetch remote repository...        
+2026-11-30T15:10:28.9722452Z [======================                 ] 57% Fetch remote repository...        
+2026-11-30T15:10:28.9752552Z [=======================                ] 58% Fetch remote repository...        
+2026-11-30T15:10:28.9901736Z [=======================                ] 59% Fetch remote repository...        
+2026-11-30T15:10:28.9926779Z [========================               ] 60% Fetch remote repository...        
+2026-11-30T15:10:28.9979835Z [========================               ] 61% Fetch remote repository...        
+2026-11-30T15:10:28.9980920Z [=========================              ] 63% Fetch remote repository...        
+2026-11-30T15:10:29.0098323Z [=========================              ] 64% Fetch remote repository...        
+2026-11-30T15:10:29.0099963Z [=========================              ] 65% Fetch remote repository...        
+2026-11-30T15:10:29.0226096Z [==========================             ] 66% Fetch remote repository...        
+2026-11-30T15:10:29.0226887Z [==========================             ] 67% Fetch remote repository...        
+2026-11-30T15:10:29.0339530Z [===========================            ] 68% Fetch remote repository...        
+2026-11-30T15:10:29.0340341Z [===========================            ] 69% Fetch remote repository...        
+2026-11-30T15:10:29.0717994Z [============================           ] 70% Fetch remote repository...        
+2026-11-30T15:10:29.0736914Z [============================           ] 72% Fetch remote repository...        
+2026-11-30T15:10:29.0829860Z [=============================          ] 73% Fetch remote repository...        
+2026-11-30T15:10:29.0834095Z [=============================          ] 74% Fetch remote repository...        
+2026-11-30T15:10:29.0896009Z [=============================          ] 75% Fetch remote repository...        
+2026-11-30T15:10:29.0987353Z [=============================          ] 75% Computing updates...              
+2026-11-30T15:10:29.0988319Z [=======================================] 100% Computing updates...             
+2026-11-30T15:10:29.1274712Z 7 of 8 SDK package licenses not accepted.
+2026-11-30T15:10:29.1275923Z Review licenses that have not been accepted (y/N)? 
+2026-11-30T15:10:29.1276679Z 1/7: License android-googletv-license:
+2026-11-30T15:10:29.1277258Z ---------------------------------------
+2026-11-30T15:10:29.1280607Z Terms and Conditions
+2026-11-30T15:10:29.1280951Z 
+2026-11-30T15:10:29.1281425Z This is the Google TV Add-on for the Android Software Development Kit License Agreement.
+2026-11-30T15:10:29.1282208Z 
+2026-11-30T15:10:29.1282481Z 1. Introduction
+2026-11-30T15:10:29.1282747Z 
+2026-11-30T15:10:29.1284721Z 1.1 The Google TV Add-on for the Android Software Development Kit (referred to in this License Agreement as the "Google TV Add-on" and specifically including the Android system files, packaged APIs, and Google APIs add-ons) is licensed to you subject to the terms of this License Agreement. This License Agreement forms a legally binding contract between you and Google in relation to your use of the Google TV Add-on.
+2026-11-30T15:10:29.1286295Z 
+2026-11-30T15:10:29.1287160Z 1.2 "Google" means Google Inc., a Delaware corporation with principal place of business at 1600 Amphitheatre Parkway, Mountain View, CA 94043, United States.
+2026-11-30T15:10:29.1287810Z 
+2026-11-30T15:10:29.1288127Z 2. Accepting this License Agreement
+2026-11-30T15:10:29.1288462Z 
+2026-11-30T15:10:29.1289203Z 2.1 In order to use the Google TV Add-on, you must first agree to this License Agreement. You may not use the Google TV Add-on if you do not accept this License Agreement.
+2026-11-30T15:10:29.1290026Z 
+2026-11-30T15:10:29.1290778Z 2.2 You can accept this License Agreement by:
+2026-11-30T15:10:29.1291116Z 
+2026-11-30T15:10:29.1292151Z (A) clicking to accept or agree to this License Agreement, where this option is made available to you; or
+2026-11-30T15:10:29.1292825Z 
+2026-11-30T15:10:29.1293678Z (B) by actually using the Google TV Add-on. In this case, you agree that use of the Google TV Add-on constitutes acceptance of the License Agreement from that point onwards.
+2026-11-30T15:10:29.1294377Z 
+2026-11-30T15:10:29.1295721Z 2.3 You may not use the Google TV Add-on and may not accept the Licensing Agreement if you are a person barred from receiving the Google TV Add-on under the laws of the United States or other countries including the country in which you are resident or from which you use the Google TV Add-on.
+2026-11-30T15:10:29.1296861Z 
+2026-11-30T15:10:29.1298561Z 2.4 If you are agreeing to be bound by this License Agreement on behalf of your employer or other entity, you represent and warrant that you have full legal authority to bind your employer or such entity to this License Agreement. If you do not have the requisite authority, you may not accept the Licensing Agreement or use the Google TV Add-on on behalf of your employer or other entity.
+2026-11-30T15:10:29.1300184Z 
+2026-11-30T15:10:29.1300555Z 3. Google TV Add-on License from Google
+2026-11-30T15:10:29.1300896Z 
+2026-11-30T15:10:29.1302264Z 3.1 Subject to the terms of this License Agreement, Google grants you a limited, worldwide, royalty-free, non- assignable and non-exclusive license to use the Google TV Add-on solely to develop applications to run on the Google TV platform.
+2026-11-30T15:10:29.1303341Z 
+2026-11-30T15:10:29.1305175Z 3.2 You agree that Google or third parties own all legal right, title and interest in and to the Google TV Add-on, including any Intellectual Property Rights that subsist in the Google TV Add-on. "Intellectual Property Rights" means any and all rights under patent law, copyright law, trade secret law, trademark law, and any and all other proprietary rights. Google reserves all rights not expressly granted to you.
+2026-11-30T15:10:29.1312197Z 
+2026-11-30T15:10:29.1315088Z 3.3 Except to the extent required by applicable third party licenses, you may not copy (except for backup purposes), modify, adapt, redistribute, decompile, reverse engineer, disassemble, or create derivative works of the Google TV Add-on or any part of the Google TV Add-on. Except to the extent required by applicable third party licenses, you may not load any part of the Google TV Add-on onto a mobile handset, television, or any other hardware device except a personal computer, combine any part of the Google TV Add-on with other software, or distribute any software or device incorporating a part of the Google TV Add-on.
+2026-11-30T15:10:29.1321306Z 
+2026-11-30T15:10:29.1322922Z 3.4 Use, reproduction and distribution of components of the Google TV Add-on licensed under an open source software license are governed solely by the terms of that open source software license and not this License Agreement.
+2026-11-30T15:10:29.1324071Z 
+2026-11-30T15:10:29.1326485Z 3.5 You agree that the form and nature of the Google TV Add-on that Google provides may change without prior notice to you and that future versions of the Google TV Add-on may be incompatible with applications developed on previous versions of the Google TV Add-on. You agree that Google may stop (permanently or temporarily) providing the Google TV Add-on (or any features within the Google TV Add-on) to you or to users generally at Google's sole discretion, without prior notice to you.
+2026-11-30T15:10:29.1330738Z 
+2026-11-30T15:10:29.1333043Z 3.6 Nothing in this License Agreement gives you a right to use any of Google's or it’s licensors’ trade names, trademarks, service marks, logos, domain names, or other distinctive brand features.
+2026-11-30T15:10:29.1333985Z 
+2026-11-30T15:10:29.1335212Z 3.7 You agree that you will not remove, obscure, or alter any proprietary rights notices (including copyright and trademark notices) that may be affixed to or contained within the Google TV Add-on.
+2026-11-30T15:10:29.1336181Z 
+2026-11-30T15:10:29.1336533Z 4. Use of the Google TV Add-on by You
+2026-11-30T15:10:29.1336895Z 
+2026-11-30T15:10:29.1338257Z 4.1 Google agrees that it obtains no right, title or interest from you (or your licensors) under this License Agreement in or to any software applications that you develop using the Google TV Add-on, including any intellectual property rights that subsist in those applications.
+2026-11-30T15:10:29.1348997Z 
+2026-11-30T15:10:29.1351235Z 4.2 You agree to use the Google TV Add-on and write applications only for purposes that are permitted by (a) this License Agreement and (b) any applicable law, regulation or generally accepted practices or guidelines in the relevant jurisdictions (including any laws regarding the export of data or software to and from the United States or other relevant countries).
+2026-11-30T15:10:29.1352721Z 
+2026-11-30T15:10:29.1356616Z 4.3 You agree that if you use the Google TV Add-on to develop applications for general public users, you will protect the privacy and legal rights of those users. If the users provide you with user names, passwords, or other login information or personal information, your must make the users aware that the information will be available to your application, and you must provide legally adequate privacy notice and protection for those users. If your application stores personal or sensitive information provided by users, it must do so securely. If the user provides your application with Google Account information, your application may only use that information to access the user's Google Account when, and for the limited purposes for which, the user has given you explicit permission to do so.
+2026-11-30T15:10:29.1377580Z 
+2026-11-30T15:10:29.1379829Z 4.4 You agree that you will not engage in any activity with the Google TV Add-on, including the development or distribution of an application, that interferes with, disrupts, damages, or accesses in an unauthorized manner the servers, networks, or other properties or services of any third party including, but not limited to, Google, Multichannel Video Program Distributors or any mobile communications carrier.
+2026-11-30T15:10:29.1411862Z 
+2026-11-30T15:10:29.1424011Z 4.5 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any data, content, or resources that you create, transmit or display through the Google TV platform and/or applications for the Google TV platform, and for the consequences of your actions (including any loss or damage which Google may suffer) by doing so.
+2026-11-30T15:10:29.1426139Z 
+2026-11-30T15:10:29.1428183Z 4.6 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any breach of your obligations under this License Agreement, any applicable third party contract or Terms of Service, or any applicable law or regulation, and for the consequences (including any loss or damage which Google or any third party may suffer) of any such breach.
+2026-11-30T15:10:29.1429875Z 
+2026-11-30T15:10:29.1430267Z 5. Your Developer Credentials
+2026-11-30T15:10:29.1430806Z 
+2026-11-30T15:10:29.1432600Z 5.1 You agree that you are responsible for maintaining the confidentiality of any developer credentials that may be issued to you by Google or which you may choose yourself and that you will be solely responsible for all applications that are developed under your developer credentials.
+2026-11-30T15:10:29.1433742Z 
+2026-11-30T15:10:29.1433920Z 6. Privacy and Information
+2026-11-30T15:10:29.1434270Z 
+2026-11-30T15:10:29.1437014Z 6.1 In order to continually innovate and improve the Google TV Add-on, Google may collect certain usage statistics from the software including but not limited to a unique identifier, associated IP address, version number of the software, and information on which tools and/or services in the Google TV Add-on are being used and how they are being used. Before any of this information is collected, the Google TV Add-on will notify you and seek your consent. If you withhold consent, the information will not be collected.
+2026-11-30T15:10:29.1438927Z 
+2026-11-30T15:10:29.1439630Z 6.2 The data collected is examined in the aggregate to improve the Google TV Add-on and is maintained in accordance with Google's Privacy Policy.
+2026-11-30T15:10:29.1440259Z 
+2026-11-30T15:10:29.1440581Z 7. Third Party Applications for the Google TV Platform
+2026-11-30T15:10:29.1440972Z 
+2026-11-30T15:10:29.1443852Z 7.1 If you use the Google TV Add-on to run applications developed by a third party or that access data, content or resources provided by a third party, you agree that Google is not responsible for those applications, data, content, or resources. You understand that all data, content or resources which you may access through such third party applications are the sole responsibility of the person from which they originated and that Google is not liable for any loss or damage that you may experience as a result of the use or access of any of those third party applications, data, content, or resources.
+2026-11-30T15:10:29.1446009Z 
+2026-11-30T15:10:29.1447868Z 7.2 You should be aware the data, content, and resources presented to you through such a third party application may be protected by intellectual property rights which are owned by the providers (or by other persons or companies on their behalf). You may not modify, rent, lease, loan, sell, distribute or create derivative works based on these data, content, or resources (either in whole or in part) unless you have been specifically given permission to do so by the relevant owners.
+2026-11-30T15:10:29.1449525Z 
+2026-11-30T15:10:29.1450788Z 7.3 You acknowledge that your use of such third party applications, data, content, or resources may be subject to separate terms between you and the relevant third party. In that case, this License Agreement does not affect your legal relationship with these third parties.
+2026-11-30T15:10:29.1453686Z 
+2026-11-30T15:10:29.1453915Z 8. Using Google TV APIs
+2026-11-30T15:10:29.1454123Z 
+2026-11-30T15:10:29.1457531Z 8.1 If you use any Google TV API to retrieve data from Google, you acknowledge that the data (“Google TV API Content”) may be protected by intellectual property rights which are owned by Google or those parties that provide the data (or by other persons or companies on their behalf). Your use of any such API may be subject to additional Terms of Service. You may not modify, rent, lease, loan, sell, distribute or create derivative works based on this data (either in whole or in part) unless allowed by the relevant Terms of Service. Some portions of the Google TV API Content are licensed to Google by third parties, including but not limited to Tribune Media Services
+2026-11-30T15:10:29.1459770Z 
+2026-11-30T15:10:29.1460920Z 8.2 If you use any API to retrieve a user's data from Google, you acknowledge and agree that you shall retrieve data only with the user's explicit consent and only when, and for the limited purposes for which, the user has given you permission to do so.
+2026-11-30T15:10:29.1461938Z 
+2026-11-30T15:10:29.1462298Z 8.3 Except as explicitly permitted in Section 3 (Google TV Add-on License from Google), you must:
+2026-11-30T15:10:29.1462601Z 
+2026-11-30T15:10:29.1463141Z (a) not modify nor format the Google TV API Content except to the extent reasonably and technically necessary to optimize the display such Google TV API Content in your application;
+2026-11-30T15:10:29.1463693Z 
+2026-11-30T15:10:29.1464246Z (b) not edit the Google TV API Content in a manner that renders the Google TV API Content inaccurate of alters its inherent meaning (provided that displaying excerpts will not violate the foregoing); or
+2026-11-30T15:10:29.1464764Z 
+2026-11-30T15:10:29.1465059Z (c) not create any commercial audience measurement tool or service using the Google TV API Content
+2026-11-30T15:10:29.1465324Z 
+2026-11-30T15:10:29.1465478Z 9. Terminating this License Agreement
+2026-11-30T15:10:29.1465820Z 
+2026-11-30T15:10:29.1466113Z 9.1 This License Agreement will continue to apply until terminated by either you or Google as set out below.
+2026-11-30T15:10:29.1466449Z 
+2026-11-30T15:10:29.1466830Z 9.2 If you want to terminate this License Agreement, you may do so by ceasing your use of the Google TV Add-on and any relevant developer credentials.
+2026-11-30T15:10:29.1467200Z 
+2026-11-30T15:10:29.1467449Z 9.3 Google may at any time, terminate this License Agreement with you if:
+2026-11-30T15:10:29.1467658Z 
+2026-11-30T15:10:29.1467868Z (A) you have breached any provision of this License Agreement; or
+2026-11-30T15:10:29.1468086Z 
+2026-11-30T15:10:29.1468200Z (B) Google is required to do so by law; or
+2026-11-30T15:10:29.1468397Z 
+2026-11-30T15:10:29.1468984Z (C) the partner with whom Google offered certain parts of Google TV Add-on (such as APIs) to you has terminated its relationship with Google or ceased to offer certain parts of the Google TV Add-on to you; or
+2026-11-30T15:10:29.1469456Z 
+2026-11-30T15:10:29.1470348Z (D) Google decides to no longer providing the Google TV Add-on or certain parts of the Google TV Add-on to users in the country in which you are resident or from which you use the service, or the provision of the Google TV Add-on or certain Google TV Add-on services to you by Google is, in Google's sole discretion, no longer commercially viable.
+2026-11-30T15:10:29.1471156Z 
+2026-11-30T15:10:29.1472541Z 9.4 When this License Agreement comes to an end, all of the legal rights, obligations and liabilities that you and Google have benefited from, been subject to (or which have accrued over time whilst this License Agreement has been in force) or which are expressed to continue indefinitely, shall be unaffected by this cessation, and the provisions of paragraph 14.7 shall continue to apply to such rights, obligations and liabilities indefinitely.
+2026-11-30T15:10:29.1473542Z 
+2026-11-30T15:10:29.1473684Z 10. DISCLAIMER OF WARRANTIES
+2026-11-30T15:10:29.1473816Z 
+2026-11-30T15:10:29.1474378Z 10.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT YOUR USE OF THE GOOGLE TV ADD-ON IS AT YOUR SOLE RISK AND THAT THE GOOGLE TV ADD-ON IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND FROM GOOGLE.
+2026-11-30T15:10:29.1474889Z 
+2026-11-30T15:10:29.1475634Z 10.2 YOUR USE OF THE GOOGLE TV ADD-ON AND ANY MATERIAL DOWNLOADED OR OTHERWISE OBTAINED THROUGH THE USE OF THE GOOGLE TV ADD-ON IS AT YOUR OWN DISCRETION AND RISK AND YOU ARE SOLELY RESPONSIBLE FOR ANY DAMAGE TO YOUR COMPUTER SYSTEM OR OTHER DEVICE OR LOSS OF DATA THAT RESULTS FROM SUCH USE.
+2026-11-30T15:10:29.1476304Z 
+2026-11-30T15:10:29.1476999Z 10.3 GOOGLE FURTHER EXPRESSLY DISCLAIMS ALL WARRANTIES AND CONDITIONS OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO THE IMPLIED WARRANTIES AND CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+2026-11-30T15:10:29.1477667Z 
+2026-11-30T15:10:29.1477771Z 11. LIMITATION OF LIABILITY
+2026-11-30T15:10:29.1477928Z 
+2026-11-30T15:10:29.1479125Z 11.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT GOOGLE, ITS SUBSIDIARIES AND AFFILIATES, AND ITS LICENSORS SHALL NOT BE LIABLE TO YOU UNDER ANY THEORY OF LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL CONSEQUENTIAL OR EXEMPLARY DAMAGES THAT MAY BE INCURRED BY YOU, INCLUDING ANY LOSS OF DATA, WHETHER OR NOT GOOGLE OR ITS REPRESENTATIVES HAVE BEEN ADVISED OF OR SHOULD HAVE BEEN AWARE OF THE POSSIBILITY OF ANY SUCH LOSSES ARISING.
+2026-11-30T15:10:29.1480077Z 
+2026-11-30T15:10:29.1480241Z 12. Indemnification
+2026-11-30T15:10:29.1480384Z 
+2026-11-30T15:10:29.1482619Z 12.1 To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless Google, its affiliates and their respective directors, officers, employees and agents from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from (a) your use of the Google TV Add-on, (b) any application you develop on the Google TV Add-on that infringes any copyright, trademark, trade secret, trade dress, patent or other intellectual property right of any person or defames any person or violates their rights of publicity or privacy, and (c) any non-compliance by you with this License Agreement.
+2026-11-30T15:10:29.1484236Z 
+2026-11-30T15:10:29.1484397Z 13. Changes to the License Agreement
+2026-11-30T15:10:29.1484580Z 
+2026-11-30T15:10:29.1484865Z 13.1 Google may make changes to the License Agreement as it distributes new versions of the Google TV Add-on.
+2026-11-30T15:10:29.1485173Z 
+2026-11-30T15:10:29.1485302Z 14. General Legal Terms
+2026-11-30T15:10:29.1485442Z 
+2026-11-30T15:10:29.1486332Z 14.1 This License Agreement constitute the whole legal agreement between you and Google and govern your use of the Google TV Add-on (excluding any services which Google may provide to you under a separate written agreement), and completely replace any prior agreements between you and Google in relation to the Google TV Add-on.
+2026-11-30T15:10:29.1487102Z 
+2026-11-30T15:10:29.1487935Z 14.2 You agree that if Google does not exercise or enforce any legal right or remedy which is contained in this License Agreement (or which Google has the benefit of under any applicable law), this will not be taken to be a formal waiver of Google's rights and that those rights or remedies will still be available to Google.
+2026-11-30T15:10:29.1488699Z 
+2026-11-30T15:10:29.1489661Z 14.3 If any court of law, having the jurisdiction to decide on this matter, rules that any provision of this License Agreement is invalid, then that provision will be removed from this License Agreement without affecting the rest of this License Agreement. The remaining provisions of this License Agreement will continue to be valid and enforceable.
+2026-11-30T15:10:29.1490449Z 
+2026-11-30T15:10:29.1492180Z 14.4 You acknowledge and agree that Google’s API data licensors and each member of the group of companies of which Google is the parent shall be third party beneficiaries to this License Agreement and that such other companies shall be entitled to directly enforce, and rely upon, any provision of this License Agreement that confers a benefit on (or rights in favor of) them. Other than this, no other person or company shall be third party beneficiaries to this License Agreement.
+2026-11-30T15:10:29.1493284Z 
+2026-11-30T15:10:29.1494086Z 14.5 EXPORT RESTRICTIONS. THE GOOGLE TV ADD-ON IS SUBJECT TO UNITED STATES EXPORT LAWS AND REGULATIONS. YOU MUST COMPLY WITH ALL DOMESTIC AND INTERNATIONAL EXPORT LAWS AND REGULATIONS THAT APPLY TO THE GOOGLE TV ADD-ON. THESE LAWS INCLUDE RESTRICTIONS ON DESTINATIONS, END USERS AND END USE.
+2026-11-30T15:10:29.1494778Z 
+2026-11-30T15:10:29.1495696Z 14.6 The rights granted in this License Agreement may not be assigned or transferred by either you or Google without the prior written approval of the other party. Neither you nor Google shall be permitted to delegate their responsibilities or obligations under this License Agreement without the prior written approval of the other party.
+2026-11-30T15:10:29.1496484Z 
+2026-11-30T15:10:29.1497981Z 14.7 This License Agreement, and your relationship with Google under this License Agreement, shall be governed by the laws of the State of California without regard to its conflict of laws provisions. You and Google agree to submit to the exclusive jurisdiction of the courts located within the county of Santa Clara, California to resolve any legal matter arising from this License Agreement. Notwithstanding this, you agree that Google shall still be allowed to apply for injunctive remedies (or an equivalent type of urgent legal relief) in any jurisdiction.
+2026-11-30T15:10:29.1499273Z 
+2026-11-30T15:10:29.1499277Z 
+2026-11-30T15:10:29.1499362Z August 15, 2011
+2026-11-30T15:10:29.1499637Z ---------------------------------------
+2026-11-30T15:10:29.1499948Z Accept? (y/N): 
+2026-11-30T15:10:29.1500219Z 2/7: License android-googlexr-license:
+2026-11-30T15:10:29.1500550Z ---------------------------------------
+2026-11-30T15:10:29.1501430Z To get started with the Android XR Emulator System Image SDK, you must agree to the following terms and conditions. As described below, please note that this is a preview, emulated version of the Android XR OS, subject to change, that you use at your own risk.
+2026-11-30T15:10:29.1502220Z 
+2026-11-30T15:10:29.1502439Z This is the Android XR Emulator System Image SDK License Agreement
+2026-11-30T15:10:29.1502624Z 
+2026-11-30T15:10:29.1502776Z 1. Introduction
+2026-11-30T15:10:29.1502885Z 
+2026-11-30T15:10:29.1504080Z 1.1 The Android Android XR Emulator System Image SDK (referred to in the License Agreement as the "SDK" and specifically including the Android system files,, packaged APIs, library files (if and when they are made available), and Google applications and APIs add-ons) is licensed to you subject to the terms of the License Agreement. The License Agreement forms a legally binding contract between you and Google in relation to your use of the SDK.
+2026-11-30T15:10:29.1505056Z 
+2026-11-30T15:10:29.1505903Z 1.2 "Android" means the Android software stack for devices, as made available under the Android Open Source Project, which is located at the following URL: https://source.android.com/, as updated from time to time.
+2026-11-30T15:10:29.1506497Z 
+2026-11-30T15:10:29.1507108Z 1.3 "Google" means Google LLC, organized under the laws of the State of Delaware, USA, and operating under the laws of the USA with principal place of business at 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA.
+2026-11-30T15:10:29.1507618Z 
+2026-11-30T15:10:29.1507767Z 2. Accepting this License Agreement
+2026-11-30T15:10:29.1507964Z 
+2026-11-30T15:10:29.1508369Z 2.1 In order to use the SDK, you must first agree to the License Agreement. You may not use the SDK if you do not accept the License Agreement.
+2026-11-30T15:10:29.1508701Z 
+2026-11-30T15:10:29.1508994Z 2.2 By clicking to accept and/or using this SDK, you hereby agree to the terms of the License Agreement.
+2026-11-30T15:10:29.1509347Z 
+2026-11-30T15:10:29.1509995Z 2.3 You may not use the SDK and may not accept the License Agreement if you are a person barred from receiving the SDK under the laws of the United States or other countries, including the country in which you are resident or from which you use the SDK.
+2026-11-30T15:10:29.1510583Z 
+2026-11-30T15:10:29.1511696Z 2.4 If you are agreeing to be bound by the License Agreement on behalf of your employer or other entity, you represent and warrant that you have full legal authority to bind your employer or such entity to the License Agreement. If you do not have the requisite authority, you may not accept the License Agreement or use the SDK on behalf of your employer or other entity.
+2026-11-30T15:10:29.1512491Z 
+2026-11-30T15:10:29.1512683Z 3. SDK License from Google
+2026-11-30T15:10:29.1512849Z 
+2026-11-30T15:10:29.1513478Z 3.1 Subject to the terms of the License Agreement, Google grants you a limited, worldwide, royalty-free, non-assignable, non-exclusive, and non-sublicensable license to use the SDK solely to develop applications for Android XR.
+2026-11-30T15:10:29.1514046Z 
+2026-11-30T15:10:29.1514655Z 3.2 You may not use this SDK to develop applications for other platforms or to develop another SDK. You are of course free to develop applications for other platforms provided that this SDK is not used for that purpose.
+2026-11-30T15:10:29.1515190Z 
+2026-11-30T15:10:29.1516236Z 3.3 You agree that Google or third parties own all legal right, title and interest in and to the SDK, including any Intellectual Property Rights that subsist in the SDK. "Intellectual Property Rights" means any and all rights under patent law, copyright law, trade secret law, trademark law, and any and all other proprietary rights. Google reserves all rights not expressly granted to you.
+2026-11-30T15:10:29.1517094Z 
+2026-11-30T15:10:29.1518653Z 3.4 You may not use the SDK for any purpose not expressly permitted by the License Agreement. Except to the extent required by applicable third party licenses, you may not (a) copy (except for backup purposes), modify, adapt, redistribute, decompile, reverse engineer, disassemble, or create derivative works of the SDK or any part of the SDK; or (b) load any part of the SDK onto a mobile handset or any other hardware device except a personal computer, combine any part of the SDK with other software, or distribute any software or device incorporating a part of the SDK.
+2026-11-30T15:10:29.1519926Z 
+2026-11-30T15:10:29.1521034Z 3.5 Use, reproduction and distribution of components of the SDK licensed under an open source software license are governed solely by the terms of that open source software license and not the License Agreement. You agree to remain a licensee in good standing in regard to such open source software licenses under all the rights granted and to refrain from any actions that may terminate, suspend, or breach such rights.
+2026-11-30T15:10:29.1522154Z 
+2026-11-30T15:10:29.1523298Z 3.6 You agree that the form and nature of the SDK that Google provides may change without prior notice to you and that future versions of the SDK may be incompatible with applications developed on previous versions of the SDK. You agree that Google may stop (permanently or temporarily) providing the SDK (or any features within the SDK) to you or to users generally at Google's sole discretion, without prior notice to you.
+2026-11-30T15:10:29.1524461Z 
+2026-11-30T15:10:29.1524934Z 3.7 Nothing in the License Agreement gives you a right to use any of Google's trade names, trademarks, service marks, logos, domain names, or other distinctive brand features.
+2026-11-30T15:10:29.1525375Z 
+2026-11-30T15:10:29.1525899Z 3.8 You agree that you will not remove, obscure, or alter any proprietary rights notices (including copyright and trademark notices) that may be affixed to or contained within the SDK.
+2026-11-30T15:10:29.1526376Z 
+2026-11-30T15:10:29.1526505Z 4. Use of the SDK by You
+2026-11-30T15:10:29.1526670Z 
+2026-11-30T15:10:29.1527360Z 4.1 Google agrees that it obtains no right, title or interest from you (or your licensors) under the License Agreement in or to any software applications that you develop using the SDK, including any intellectual property rights that subsist in those applications.
+2026-11-30T15:10:29.1527980Z 
+2026-11-30T15:10:29.1528920Z 4.2 You agree to use the SDK and write applications only for purposes that are permitted by (a) the License Agreement and (b) any applicable law, regulation or generally accepted practices or guidelines in the relevant jurisdictions (including any laws regarding the export of data or software to and from the United States or other relevant countries).
+2026-11-30T15:10:29.1529705Z 
+2026-11-30T15:10:29.1532002Z 4.3 You agree that if you use the SDK to develop applications for general public users, you will protect the privacy and legal rights of those users. If the users provide you with user names, passwords, or other login information or personal information, you must make the users aware that the information will be available to your application, and you must provide legally adequate privacy notice and protection for those users. If your application stores personal or sensitive information provided by users, it must do so securely. If the user provides your application with Google Account information, your application may only use that information to access the user's Google Account when, and for the limited purposes for which, the user has given you permission to do so.
+2026-11-30T15:10:29.1533738Z 
+2026-11-30T15:10:29.1534700Z 4.4 You agree that you will not engage in any activity with the SDK, including the development or distribution of an application, that interferes with, disrupts, damages, or accesses in an unauthorized manner the servers, networks, or other properties or services of any third party including, but not limited to, Google or any mobile communications carrier.
+2026-11-30T15:10:29.1535525Z 
+2026-11-30T15:10:29.1536498Z 4.5 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any data, content, or resources that you create, transmit or display through Android and/or applications for Android, and for the consequences of your actions (including any loss or damage which Google may suffer) by doing so.
+2026-11-30T15:10:29.1537323Z 
+2026-11-30T15:10:29.1538407Z 4.6 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any breach of your obligations under the License Agreement, any applicable third party contract or Terms of Service, or any applicable law or regulation, and for the consequences (including any loss or damage which Google or any third party may suffer) of any such breach.
+2026-11-30T15:10:29.1539292Z 
+2026-11-30T15:10:29.1540094Z 4.7 The SDK is in development, and your testing and feedback are an important part of the development process. By using the SDK, you acknowledge that implementation of some features are still under development and that you should not rely on the SDK having the full functionality of a stable release.
+2026-11-30T15:10:29.1540818Z 
+2026-11-30T15:10:29.1540965Z 5. Your Developer Credentials
+2026-11-30T15:10:29.1541158Z 
+2026-11-30T15:10:29.1542084Z 5.1 You agree that you are responsible for maintaining the confidentiality of any developer credentials that may be issued to you by Google or which you may choose yourself and that you will be solely responsible for all applications that are developed under your developer credentials.
+2026-11-30T15:10:29.1542805Z 
+2026-11-30T15:10:29.1542918Z 6. Privacy and Information
+2026-11-30T15:10:29.1543107Z 
+2026-11-30T15:10:29.1544399Z 6.1 In order to continually innovate and improve the SDK, Google may collect certain usage statistics from the software including but not limited to a unique identifier, associated IP address, version number of the software, and information on which tools and/or services in the SDK are being used and how they are being used. Before any of this information is collected, the SDK will notify you and seek your consent. If you withhold consent, the information will not be collected.
+2026-11-30T15:10:29.1545452Z 
+2026-11-30T15:10:29.1546079Z 6.2 The data collected is examined in the aggregate to improve the SDK and is maintained in accordance with Google's Privacy Policy, which is located at the following URL: https://policies.google.com/privacy
+2026-11-30T15:10:29.1546603Z 
+2026-11-30T15:10:29.1546879Z 6.3 Anonymized and aggregated sets of the data may be shared with Google partners to improve the SDK.
+2026-11-30T15:10:29.1547193Z 
+2026-11-30T15:10:29.1547337Z 7. Third Party Applications
+2026-11-30T15:10:29.1547490Z 
+2026-11-30T15:10:29.1549332Z 7.1 If you use the SDK to run applications developed by a third party or that access data, content or resources provided by a third party, you agree that Google is not responsible for those applications, data, content, or resources. You understand that all data, content or resources which you may access through such third party applications are the sole responsibility of the person from which they originated and that Google is not liable for any loss or damage that you may experience as a result of the use or access of any of those third party applications, data, content, or resources.
+2026-11-30T15:10:29.1551723Z 
+2026-11-30T15:10:29.1553489Z 7.2 You should be aware that the data, content, and resources presented to you through such a third party application may be protected by intellectual property rights which are owned by the providers (or by other persons or companies on their behalf). You may not modify, rent, lease, loan, sell, distribute or create derivative works based on these data, content, or resources (either in whole or in part) unless you have been specifically given permission to do so by the relevant owners.
+2026-11-30T15:10:29.1554964Z 
+2026-11-30T15:10:29.1556013Z 7.3 You acknowledge that your use of such third party applications, data, content, or resources may be subject to separate terms between you and the relevant third party. In that case, the License Agreement does not affect your legal relationship with these third parties.
+2026-11-30T15:10:29.1556859Z 
+2026-11-30T15:10:29.1557023Z 8. Using Android APIs
+2026-11-30T15:10:29.1557164Z 
+2026-11-30T15:10:29.1557388Z 8.1 Google Data APIs
+2026-11-30T15:10:29.1557578Z 
+2026-11-30T15:10:29.1559569Z 8.1.1 If you use any API to retrieve data from Google, you acknowledge that the data may be protected by intellectual property rights which are owned by Google or those parties that provide the data (or by other persons or companies on their behalf). Your use of any such API may be subject to additional Terms of Service. You may not modify, rent, lease, loan, sell, distribute or create derivative works based on this data (either in whole or in part) unless allowed by the relevant Terms of Service.
+2026-11-30T15:10:29.1561217Z 
+2026-11-30T15:10:29.1565026Z 8.1.2 If you use any API to retrieve a user's data from Google, you acknowledge and agree that you shall retrieve data only with the user's explicit consent and only when, and for the limited purposes for which, the user has given you permission to do so. If you use the Android Recognition Service API, documented at the following URL: https://developer.android.com/reference/android/speech/RecognitionService, as updated from time to time, you acknowledge that the use of the API is subject to the Data Processing Addendum for Products where Google is a Data Processor, which is located at the following URL: https://privacy.google.com/businesses/gdprprocessorterms/, as updated from time to time. By clicking to accept, you hereby agree to the terms of the Data Processing Addendum for Products where Google is a Data Processor.
+2026-11-30T15:10:29.1567952Z 
+2026-11-30T15:10:29.1568125Z 9. Terminating this License Agreement
+2026-11-30T15:10:29.1568367Z 
+2026-11-30T15:10:29.1568812Z 9.1 The License Agreement will continue to apply until terminated by either you or Google as set out below.
+2026-11-30T15:10:29.1569268Z 
+2026-11-30T15:10:29.1569840Z 9.2 If you want to terminate the License Agreement, you may do so by ceasing your use of the SDK and any relevant developer credentials.
+2026-11-30T15:10:29.1570342Z 
+2026-11-30T15:10:29.1572982Z 9.3 Google may at any time, terminate the License Agreement with you if: (A) you have breached any provision of the License Agreement; or (B) Google is required to do so by law; or (C) the partner with whom Google offered certain parts of SDK (such as APIs) to you has terminated its relationship with Google or ceased to offer certain parts of the SDK to you; or (D) Google decides to no longer provide the SDK or certain parts of the SDK to users in the country in which you are resident or from which you use the service, or the provision of the SDK or certain SDK services to you by Google is, in Google's sole discretion, no longer commercially viable.
+2026-11-30T15:10:29.1575074Z 
+2026-11-30T15:10:29.1577025Z 9.4 When the License Agreement comes to an end, all of the legal rights, obligations and liabilities that you and Google have benefited from, been subject to (or which have accrued over time whilst the License Agreement has been in force) or which are expressed to continue indefinitely, shall be unaffected by this cessation, and the provisions of paragraph 14.7 shall continue to apply to such rights, obligations and liabilities indefinitely.
+2026-11-30T15:10:29.1578568Z 
+2026-11-30T15:10:29.1578742Z 10. DISCLAIMER OF WARRANTIES
+2026-11-30T15:10:29.1578926Z 
+2026-11-30T15:10:29.1579728Z 10.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT YOUR USE OF THE SDK IS AT YOUR SOLE RISK AND THAT THE SDK IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND FROM GOOGLE.
+2026-11-30T15:10:29.1580382Z 
+2026-11-30T15:10:29.1581581Z 10.2 YOUR USE OF THE SDK AND ANY MATERIAL DOWNLOADED OR OTHERWISE OBTAINED THROUGH THE USE OF THE SDK IS AT YOUR OWN DISCRETION AND RISK AND YOU ARE SOLELY RESPONSIBLE FOR ANY DAMAGE TO YOUR COMPUTER SYSTEM OR OTHER DEVICE OR LOSS OF DATA THAT RESULTS FROM SUCH USE.
+2026-11-30T15:10:29.1582482Z 
+2026-11-30T15:10:29.1583679Z 10.3 GOOGLE FURTHER EXPRESSLY DISCLAIMS ALL WARRANTIES AND CONDITIONS OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO THE IMPLIED WARRANTIES AND CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+2026-11-30T15:10:29.1584607Z 
+2026-11-30T15:10:29.1584792Z 11. LIMITATION OF LIABILITY
+2026-11-30T15:10:29.1585002Z 
+2026-11-30T15:10:29.1586789Z 11.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT GOOGLE, ITS SUBSIDIARIES AND AFFILIATES, AND ITS LICENSORS SHALL NOT BE LIABLE TO YOU UNDER ANY THEORY OF LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES THAT MAY BE INCURRED BY YOU, INCLUDING ANY LOSS OF DATA, WHETHER OR NOT GOOGLE OR ITS REPRESENTATIVES HAVE BEEN ADVISED OF OR SHOULD HAVE BEEN AWARE OF THE POSSIBILITY OF ANY SUCH LOSSES ARISING.
+2026-11-30T15:10:29.1588269Z 
+2026-11-30T15:10:29.1588647Z 12. Indemnification
+2026-11-30T15:10:29.1588797Z 
+2026-11-30T15:10:29.1591958Z 12.1 To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless Google, its affiliates and their respective directors, officers, employees and agents from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from (a) your use of the SDK, (b) any application you develop on the SDK that infringes any copyright, trademark, trade secret, trade dress, patent or other intellectual property right of any person or defames any person or violates their rights of publicity or privacy, and (c) any non-compliance by you with the License Agreement.
+2026-11-30T15:10:29.1594506Z 
+2026-11-30T15:10:29.1594713Z 13. Changes to the License Agreement
+2026-11-30T15:10:29.1594913Z 
+2026-11-30T15:10:29.1595911Z 13.1 Google may make changes to the License Agreement as it distributes new versions of the SDK. When these changes are made, Google will make a new version of the License Agreement available on the website where the SDK is made available.
+2026-11-30T15:10:29.1596752Z 
+2026-11-30T15:10:29.1596873Z 14. General Legal Terms
+2026-11-30T15:10:29.1597145Z 
+2026-11-30T15:10:29.1598357Z 14.1 The License Agreement constitutes the whole legal agreement between you and Google and governs your use of the SDK (excluding any services which Google may provide to you under a separate written agreement), and completely replaces any prior agreements between you and Google in relation to the SDK.
+2026-11-30T15:10:29.1599341Z 
+2026-11-30T15:10:29.1600559Z 14.2 You agree that if Google does not exercise or enforce any legal right or remedy which is contained in the License Agreement (or which Google has the benefit of under any applicable law), this will not be taken to be a formal waiver of Google's rights and that those rights or remedies will still be available to Google.
+2026-11-30T15:10:29.1601757Z 
+2026-11-30T15:10:29.1603221Z 14.3 If any court of law, having the jurisdiction to decide on this matter, rules that any provision of the License Agreement is invalid, then that provision will be removed from the License Agreement without affecting the rest of the License Agreement. The remaining provisions of the License Agreement will continue to be valid and enforceable.
+2026-11-30T15:10:29.1604456Z 
+2026-11-30T15:10:29.1606198Z 14.4 You acknowledge and agree that each member of the group of companies of which Google is the parent shall be third party beneficiaries to the License Agreement and that such other companies shall be entitled to directly enforce, and rely upon, any provision of the License Agreement that confers a benefit on (or rights in favor of) them. Other than this, no other person or company shall be third party beneficiaries to the License Agreement.
+2026-11-30T15:10:29.1607675Z 
+2026-11-30T15:10:29.1608860Z 14.5 EXPORT RESTRICTIONS. THE SDK IS SUBJECT TO UNITED STATES EXPORT LAWS AND REGULATIONS. YOU MUST COMPLY WITH ALL DOMESTIC AND INTERNATIONAL EXPORT LAWS AND REGULATIONS THAT APPLY TO THE SDK. THESE LAWS INCLUDE RESTRICTIONS ON DESTINATIONS, END USERS AND END USE.
+2026-11-30T15:10:29.1609841Z 
+2026-11-30T15:10:29.1611169Z 14.6 The rights granted in the License Agreement may not be assigned or transferred by either you or Google without the prior written approval of the other party. Neither you nor Google shall be permitted to delegate their responsibilities or obligations under the License Agreement without the prior written approval of the other party.
+2026-11-30T15:10:29.1612330Z 
+2026-11-30T15:10:29.1614385Z 14.7 The License Agreement, and your relationship with Google under the License Agreement, shall be governed by the laws of the State of California without regard to its conflict of laws provisions. You and Google agree to submit to the exclusive jurisdiction of the courts located within the county of Santa Clara, California to resolve any legal matter arising from the License Agreement. Notwithstanding this, you agree that Google shall still be allowed to apply for injunctive remedies (or an equivalent type of urgent legal relief) in any jurisdiction.
+2026-11-30T15:10:29.1616555Z ---------------------------------------
+2026-11-30T15:10:29.1617038Z Accept? (y/N): 
+2026-11-30T15:10:29.1617384Z 3/7: License android-sdk-arm-dbt-license:
+2026-11-30T15:10:29.1617762Z ---------------------------------------
+2026-11-30T15:10:29.1618080Z Terms and Conditions
+2026-11-30T15:10:29.1618254Z 
+2026-11-30T15:10:29.1618543Z This is the Android Software Development Kit License Agreement
+2026-11-30T15:10:29.1618789Z 
+2026-11-30T15:10:29.1618919Z 1. Introduction
+2026-11-30T15:10:29.1619064Z 
+2026-11-30T15:10:29.1620474Z 1.1 The Android Software Development Kit (referred to in the License Agreement as the "SDK" and specifically including the Android system files, packaged APIs, and Google APIs add-ons) is licensed to you subject to the terms of the License Agreement. The License Agreement forms a legally binding contract between you and Google in relation to your use of the SDK.
+2026-11-30T15:10:29.1621838Z 
+2026-11-30T15:10:29.1622677Z 1.2 "Android" means the Android software stack for devices, as made available under the Android Open Source Project, which is located at the following URL: http://source.android.com/, as updated from time to time.
+2026-11-30T15:10:29.1623405Z 
+2026-11-30T15:10:29.1624796Z 1.3 A "compatible implementation" means any Android device that (i) complies with the Android Compatibility Definition document, which can be found at the Android compatibility website (http://source.android.com/compatibility) and which may be updated from time to time; and (ii) successfully passes the Android Compatibility Test Suite (CTS).
+2026-11-30T15:10:29.1626047Z 
+2026-11-30T15:10:29.1626712Z 1.4 "Google" means Google Inc., a Delaware corporation with principal place of business at 1600 Amphitheatre Parkway, Mountain View, CA 94043, United States.
+2026-11-30T15:10:29.1627285Z 
+2026-11-30T15:10:29.1627291Z 
+2026-11-30T15:10:29.1627493Z 2. Accepting the License Agreement
+2026-11-30T15:10:29.1627728Z 
+2026-11-30T15:10:29.1628272Z 2.1 In order to use the SDK, you must first agree to the License Agreement. You may not use the SDK if you do not accept the License Agreement.
+2026-11-30T15:10:29.1628793Z 
+2026-11-30T15:10:29.1629095Z 2.2 By clicking to accept, you hereby agree to the terms of the License Agreement.
+2026-11-30T15:10:29.1629446Z 
+2026-11-30T15:10:29.1630504Z 2.3 You may not use the SDK and may not accept the License Agreement if you are a person barred from receiving the SDK under the laws of the United States or other countries, including the country in which you are resident or from which you use the SDK.
+2026-11-30T15:10:29.1631340Z 
+2026-11-30T15:10:29.1632901Z 2.4 If you are agreeing to be bound by the License Agreement on behalf of your employer or other entity, you represent and warrant that you have full legal authority to bind your employer or such entity to the License Agreement. If you do not have the requisite authority, you may not accept the License Agreement or use the SDK on behalf of your employer or other entity.
+2026-11-30T15:10:29.1634169Z 
+2026-11-30T15:10:29.1634176Z 
+2026-11-30T15:10:29.1634334Z 3. SDK License from Google
+2026-11-30T15:10:29.1634533Z 
+2026-11-30T15:10:29.1635537Z 3.1 Subject to the terms of the License Agreement, Google grants you a limited, worldwide, royalty-free, non-assignable, non-exclusive, and non-sublicensable license to use the SDK solely to develop applications for compatible implementations of Android.
+2026-11-30T15:10:29.1636350Z 
+2026-11-30T15:10:29.1637518Z 3.2 You may not use this SDK to develop applications for other platforms (including non-compatible implementations of Android) or to develop another SDK. You are of course free to develop applications for other platforms, including non-compatible implementations of Android, provided that this SDK is not used for that purpose.
+2026-11-30T15:10:29.1638555Z 
+2026-11-30T15:10:29.1639977Z 3.3 You agree that Google or third parties own all legal right, title and interest in and to the SDK, including any Intellectual Property Rights that subsist in the SDK. "Intellectual Property Rights" means any and all rights under patent law, copyright law, trade secret law, trademark law, and any and all other proprietary rights. Google reserves all rights not expressly granted to you.
+2026-11-30T15:10:29.1641269Z 
+2026-11-30T15:10:29.1642775Z 3.4 You may not use the SDK for any purpose not expressly permitted by the License Agreement. Except to the extent required by applicable third party licenses, you may not copy (except for backup purposes), modify, adapt, redistribute, decompile, reverse engineer, disassemble, or create derivative works of the SDK or any part of the SDK.
+2026-11-30T15:10:29.1643954Z 
+2026-11-30T15:10:29.1644878Z 3.5 Use, reproduction and distribution of components of the SDK licensed under an open source software license are governed solely by the terms of that open source software license and not the License Agreement.
+2026-11-30T15:10:29.1645557Z 
+2026-11-30T15:10:29.1647267Z 3.6 You agree that the form and nature of the SDK that Google provides may change without prior notice to you and that future versions of the SDK may be incompatible with applications developed on previous versions of the SDK. You agree that Google may stop (permanently or temporarily) providing the SDK (or any features within the SDK) to you or to users generally at Google's sole discretion, without prior notice to you.
+2026-11-30T15:10:29.1648677Z 
+2026-11-30T15:10:29.1649368Z 3.7 Nothing in the License Agreement gives you a right to use any of Google's trade names, trademarks, service marks, logos, domain names, or other distinctive brand features.
+2026-11-30T15:10:29.1649984Z 
+2026-11-30T15:10:29.1650776Z 3.8 You agree that you will not remove, obscure, or alter any proprietary rights notices (including copyright and trademark notices) that may be affixed to or contained within the SDK.
+2026-11-30T15:10:29.1651614Z 
+2026-11-30T15:10:29.1651621Z 
+2026-11-30T15:10:29.1651759Z 4. Use of the SDK by You
+2026-11-30T15:10:29.1651943Z 
+2026-11-30T15:10:29.1652987Z 4.1 Google agrees that it obtains no right, title or interest from you (or your licensors) under the License Agreement in or to any software applications that you develop using the SDK, including any intellectual property rights that subsist in those applications.
+2026-11-30T15:10:29.1653853Z 
+2026-11-30T15:10:29.1655314Z 4.2 You agree to use the SDK and write applications only for purposes that are permitted by (a) the License Agreement and (b) any applicable law, regulation or generally accepted practices or guidelines in the relevant jurisdictions (including any laws regarding the export of data or software to and from the United States or other relevant countries).
+2026-11-30T15:10:29.1656487Z 
+2026-11-30T15:10:29.1659558Z 4.3 You agree that if you use the SDK to develop applications for general public users, you will protect the privacy and legal rights of those users. If the users provide you with user names, passwords, or other login information or personal information, you must make the users aware that the information will be available to your application, and you must provide legally adequate privacy notice and protection for those users. If your application stores personal or sensitive information provided by users, it must do so securely. If the user provides your application with Google Account information, your application may only use that information to access the user's Google Account when, and for the limited purposes for which, the user has given you permission to do so.
+2026-11-30T15:10:29.1662123Z 
+2026-11-30T15:10:29.1663554Z 4.4 You agree that you will not engage in any activity with the SDK, including the development or distribution of an application, that interferes with, disrupts, damages, or accesses in an unauthorized manner the servers, networks, or other properties or services of any third party including, but not limited to, Google or any mobile communications carrier.
+2026-11-30T15:10:29.1664825Z 
+2026-11-30T15:10:29.1666232Z 4.5 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any data, content, or resources that you create, transmit or display through Android and/or applications for Android, and for the consequences of your actions (including any loss or damage which Google may suffer) by doing so.
+2026-11-30T15:10:29.1667613Z 
+2026-11-30T15:10:29.1669228Z 4.6 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any breach of your obligations under the License Agreement, any applicable third party contract or Terms of Service, or any applicable law or regulation, and for the consequences (including any loss or damage which Google or any third party may suffer) of any such breach.
+2026-11-30T15:10:29.1670460Z 
+2026-11-30T15:10:29.1672514Z 4.7 This software enables the execution of intellectual property owned by Arm Limited. You agree that your use of the software, that allows execution of ARM Instruction Set Architecture (“ISA”) compliant executables for application development and debug only on x86 desktop, laptop, customer on-premise servers, and customer-procured cloud-based environments.
+2026-11-30T15:10:29.1673769Z 
+2026-11-30T15:10:29.1673948Z 5. Your Developer Credentials
+2026-11-30T15:10:29.1674110Z 
+2026-11-30T15:10:29.1675133Z 5.1 You agree that you are responsible for maintaining the confidentiality of any developer credentials that may be issued to you by Google or which you may choose yourself and that you will be solely responsible for all applications that are developed under your developer credentials.
+2026-11-30T15:10:29.1675970Z 
+2026-11-30T15:10:29.1676109Z 6. Privacy and Information
+2026-11-30T15:10:29.1676336Z 
+2026-11-30T15:10:29.1678086Z 6.1 In order to continually innovate and improve the SDK, Google may collect certain usage statistics from the software including but not limited to a unique identifier, associated IP address, version number of the software, and information on which tools and/or services in the SDK are being used and how they are being used. Before any of this information is collected, the SDK will notify you and seek your consent. If you withhold consent, the information will not be collected.
+2026-11-30T15:10:29.1679542Z 
+2026-11-30T15:10:29.1679980Z 6.2 The data collected is examined in the aggregate to improve the SDK and is maintained in accordance with Google's Privacy Policy.
+2026-11-30T15:10:29.1680447Z 
+2026-11-30T15:10:29.1680452Z 
+2026-11-30T15:10:29.1680576Z 7. Third Party Applications
+2026-11-30T15:10:29.1680814Z 
+2026-11-30T15:10:29.1682974Z 7.1 If you use the SDK to run applications developed by a third party or that access data, content or resources provided by a third party, you agree that Google is not responsible for those applications, data, content, or resources. You understand that all data, content or resources which you may access through such third party applications are the sole responsibility of the person from which they originated and that Google is not liable for any loss or damage that you may experience as a result of the use or access of any of those third party applications, data, content, or resources.
+2026-11-30T15:10:29.1684454Z 
+2026-11-30T15:10:29.1685846Z 7.2 You should be aware the data, content, and resources presented to you through such a third party application may be protected by intellectual property rights which are owned by the providers (or by other persons or companies on their behalf). You may not modify, rent, lease, loan, sell, distribute or create derivative works based on these data, content, or resources (either in whole or in part) unless you have been specifically given permission to do so by the relevant owners.
+2026-11-30T15:10:29.1687152Z 
+2026-11-30T15:10:29.1687931Z 7.3 You acknowledge that your use of such third party applications, data, content, or resources may be subject to separate terms between you and the relevant third party. In that case, the License Agreement does not affect your legal relationship with these third parties.
+2026-11-30T15:10:29.1688564Z 
+2026-11-30T15:10:29.1688574Z 
+2026-11-30T15:10:29.1688693Z 8. Using Android APIs
+2026-11-30T15:10:29.1688852Z 
+2026-11-30T15:10:29.1689047Z 8.1 Google Data APIs
+2026-11-30T15:10:29.1689161Z 
+2026-11-30T15:10:29.1690555Z 8.1.1 If you use any API to retrieve data from Google, you acknowledge that the data may be protected by intellectual property rights which are owned by Google or those parties that provide the data (or by other persons or companies on their behalf). Your use of any such API may be subject to additional Terms of Service. You may not modify, rent, lease, loan, sell, distribute or create derivative works based on this data (either in whole or in part) unless allowed by the relevant Terms of Service.
+2026-11-30T15:10:29.1691967Z 
+2026-11-30T15:10:29.1694326Z 8.1.2 If you use any API to retrieve a user's data from Google, you acknowledge and agree that you shall retrieve data only with the user's explicit consent and only when, and for the limited purposes for which, the user has given you permission to do so. If you use the Android Recognition Service API, documented at the following URL: https://developer.android.com/reference/android/speech/RecognitionService, as updated from time to time, you acknowledge that the use of the API is subject to the Data Processing Addendum for Products where Google is a Data Processor, which is located at the following URL: https://privacy.google.com/businesses/gdprprocessorterms/, as updated from time to time. By clicking to accept, you hereby agree to the terms of the Data Processing Addendum for Products where Google is a Data Processor.
+2026-11-30T15:10:29.1696185Z 
+2026-11-30T15:10:29.1696190Z 
+2026-11-30T15:10:29.1696367Z 9. Terminating the License Agreement
+2026-11-30T15:10:29.1696596Z 
+2026-11-30T15:10:29.1696992Z 9.1 The License Agreement will continue to apply until terminated by either you or Google as set out below.
+2026-11-30T15:10:29.1697327Z 
+2026-11-30T15:10:29.1697728Z 9.2 If you want to terminate the License Agreement, you may do so by ceasing your use of the SDK and any relevant developer credentials.
+2026-11-30T15:10:29.1698047Z 
+2026-11-30T15:10:29.1699781Z 9.3 Google may at any time, terminate the License Agreement with you if: (A) you have breached any provision of the License Agreement; or (B) Google is required to do so by law; or (C) the partner with whom Google offered certain parts of SDK (such as APIs) to you has terminated its relationship with Google or ceased to offer certain parts of the SDK to you; or (D) Google decides to no longer provide the SDK or certain parts of the SDK to users in the country in which you are resident or from which you use the service, or the provision of the SDK or certain SDK services to you by Google is, in Google's sole discretion, no longer commercially viable.
+2026-11-30T15:10:29.1701167Z 
+2026-11-30T15:10:29.1702836Z 9.4 When the License Agreement comes to an end, all of the legal rights, obligations and liabilities that you and Google have benefited from, been subject to (or which have accrued over time whilst the License Agreement has been in force) or which are expressed to continue indefinitely, shall be unaffected by this cessation, and the provisions of paragraph 14.7 shall continue to apply to such rights, obligations and liabilities indefinitely.
+2026-11-30T15:10:29.1703816Z 
+2026-11-30T15:10:29.1703821Z 
+2026-11-30T15:10:29.1703919Z 10. DISCLAIMER OF WARRANTIES
+2026-11-30T15:10:29.1704111Z 
+2026-11-30T15:10:29.1704597Z 10.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT YOUR USE OF THE SDK IS AT YOUR SOLE RISK AND THAT THE SDK IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND FROM GOOGLE.
+2026-11-30T15:10:29.1705023Z 
+2026-11-30T15:10:29.1705707Z 10.2 YOUR USE OF THE SDK AND ANY MATERIAL DOWNLOADED OR OTHERWISE OBTAINED THROUGH THE USE OF THE SDK IS AT YOUR OWN DISCRETION AND RISK AND YOU ARE SOLELY RESPONSIBLE FOR ANY DAMAGE TO YOUR COMPUTER SYSTEM OR OTHER DEVICE OR LOSS OF DATA THAT RESULTS FROM SUCH USE.
+2026-11-30T15:10:29.1706315Z 
+2026-11-30T15:10:29.1707004Z 10.3 GOOGLE FURTHER EXPRESSLY DISCLAIMS ALL WARRANTIES AND CONDITIONS OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO THE IMPLIED WARRANTIES AND CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+2026-11-30T15:10:29.1707775Z 
+2026-11-30T15:10:29.1707782Z 
+2026-11-30T15:10:29.1707989Z 11. LIMITATION OF LIABILITY
+2026-11-30T15:10:29.1708205Z 
+2026-11-30T15:10:29.1709503Z 11.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT GOOGLE, ITS SUBSIDIARIES AND AFFILIATES, AND ITS LICENSORS SHALL NOT BE LIABLE TO YOU UNDER ANY THEORY OF LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES THAT MAY BE INCURRED BY YOU, INCLUDING ANY LOSS OF DATA, WHETHER OR NOT GOOGLE OR ITS REPRESENTATIVES HAVE BEEN ADVISED OF OR SHOULD HAVE BEEN AWARE OF THE POSSIBILITY OF ANY SUCH LOSSES ARISING.
+2026-11-30T15:10:29.1710504Z 
+2026-11-30T15:10:29.1710509Z 
+2026-11-30T15:10:29.1710635Z 12. Indemnification
+2026-11-30T15:10:29.1710750Z 
+2026-11-30T15:10:29.1712856Z 12.1 To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless Google, its affiliates and their respective directors, officers, employees and agents from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from (a) your use of the SDK, (b) any application you develop on the SDK that infringes any copyright, trademark, trade secret, trade dress, patent or other intellectual property right of any person or defames any person or violates their rights of publicity or privacy, and (c) any non-compliance by you with the License Agreement.
+2026-11-30T15:10:29.1714485Z 
+2026-11-30T15:10:29.1714490Z 
+2026-11-30T15:10:29.1714641Z 13. Changes to the License Agreement
+2026-11-30T15:10:29.1714784Z 
+2026-11-30T15:10:29.1715447Z 13.1 Google may make changes to the License Agreement as it distributes new versions of the SDK. When these changes are made, Google will make a new version of the License Agreement available on the website where the SDK is made available.
+2026-11-30T15:10:29.1716014Z 
+2026-11-30T15:10:29.1716019Z 
+2026-11-30T15:10:29.1716128Z 14. General Legal Terms
+2026-11-30T15:10:29.1716300Z 
+2026-11-30T15:10:29.1717138Z 14.1 The License Agreement constitutes the whole legal agreement between you and Google and governs your use of the SDK (excluding any services which Google may provide to you under a separate written agreement), and completely replaces any prior agreements between you and Google in relation to the SDK.
+2026-11-30T15:10:29.1717817Z 
+2026-11-30T15:10:29.1718672Z 14.2 You agree that if Google does not exercise or enforce any legal right or remedy which is contained in the License Agreement (or which Google has the benefit of under any applicable law), this will not be taken to be a formal waiver of Google's rights and that those rights or remedies will still be available to Google.
+2026-11-30T15:10:29.1719413Z 
+2026-11-30T15:10:29.1720392Z 14.3 If any court of law, having the jurisdiction to decide on this matter, rules that any provision of the License Agreement is invalid, then that provision will be removed from the License Agreement without affecting the rest of the License Agreement. The remaining provisions of the License Agreement will continue to be valid and enforceable.
+2026-11-30T15:10:29.1721251Z 
+2026-11-30T15:10:29.1723072Z 14.4 You acknowledge and agree that each member of the group of companies of which Google is the parent shall be third party beneficiaries to the License Agreement and that such other companies shall be entitled to directly enforce, and rely upon, any provision of the License Agreement that confers a benefit on (or rights in favor of) them. Other than this, no other person or company shall be third party beneficiaries to the License Agreement.
+2026-11-30T15:10:29.1724520Z 
+2026-11-30T15:10:29.1725269Z 14.5 EXPORT RESTRICTIONS. THE SDK IS SUBJECT TO UNITED STATES EXPORT LAWS AND REGULATIONS. YOU MUST COMPLY WITH ALL DOMESTIC AND INTERNATIONAL EXPORT LAWS AND REGULATIONS THAT APPLY TO THE SDK. THESE LAWS INCLUDE RESTRICTIONS ON DESTINATIONS, END USERS AND END USE.
+2026-11-30T15:10:29.1725941Z 
+2026-11-30T15:10:29.1726913Z 14.6 The rights granted in the License Agreement may not be assigned or transferred by either you or Google without the prior written approval of the other party. Neither you nor Google shall be permitted to delegate their responsibilities or obligations under the License Agreement without the prior written approval of the other party.
+2026-11-30T15:10:29.1727708Z 
+2026-11-30T15:10:29.1729206Z 14.7 The License Agreement, and your relationship with Google under the License Agreement, shall be governed by the laws of the State of California without regard to its conflict of laws provisions. You and Google agree to submit to the exclusive jurisdiction of the courts located within the county of Santa Clara, California to resolve any legal matter arising from the License Agreement. Notwithstanding this, you agree that Google shall still be allowed to apply for injunctive remedies (or an equivalent type of urgent legal relief) in any jurisdiction.
+2026-11-30T15:10:29.1730459Z 
+2026-11-30T15:10:29.1730463Z 
+2026-11-30T15:10:29.1730589Z January 16, 2019
+2026-11-30T15:10:29.1730866Z ---------------------------------------
+2026-11-30T15:10:29.1731135Z Accept? (y/N): 
+2026-11-30T15:10:29.1731428Z 4/7: License android-sdk-preview-license:
+2026-11-30T15:10:29.1731913Z ---------------------------------------
+2026-11-30T15:10:29.1733108Z To get started with the Android SDK Preview, you must agree to the following terms and conditions. As described below, please note that this is a preview version of the Android SDK, subject to change, that you use at your own risk. The Android SDK Preview is not a stable release, and may contain errors and defects that can result in serious damage to your computer systems, devices and data.
+2026-11-30T15:10:29.1734009Z 
+2026-11-30T15:10:29.1734242Z This is the Android SDK Preview License Agreement (the "License Agreement").
+2026-11-30T15:10:29.1734502Z 
+2026-11-30T15:10:29.1734614Z 1. Introduction
+2026-11-30T15:10:29.1734723Z 
+2026-11-30T15:10:29.1736031Z 1.1 The Android SDK Preview (referred to in the License Agreement as the “Preview” and specifically including the Android system files, packaged APIs, and Preview library files, if and when they are made available) is licensed to you subject to the terms of the License Agreement. The License Agreement forms a legally binding contract between you and Google in relation to your use of the Preview.
+2026-11-30T15:10:29.1736965Z 
+2026-11-30T15:10:29.1737531Z 1.2 "Android" means the Android software stack for devices, as made available under the Android Open Source Project, which is located at the following URL: http://source.android.com/, as updated from time to time.
+2026-11-30T15:10:29.1738044Z 
+2026-11-30T15:10:29.1738571Z 1.3 "Google" means Google Inc., a Delaware corporation with principal place of business at 1600 Amphitheatre Parkway, Mountain View, CA 94043, United States.
+2026-11-30T15:10:29.1738935Z 
+2026-11-30T15:10:29.1739119Z 2. Accepting the License Agreement
+2026-11-30T15:10:29.1739290Z 
+2026-11-30T15:10:29.1739671Z 2.1 In order to use the Preview, you must first agree to the License Agreement. You may not use the Preview if you do not accept the License Agreement.
+2026-11-30T15:10:29.1740044Z 
+2026-11-30T15:10:29.1740356Z 2.2 By clicking to accept and/or using the Preview, you hereby agree to the terms of the License Agreement.
+2026-11-30T15:10:29.1740639Z 
+2026-11-30T15:10:29.1741348Z 2.3 You may not use the Preview and may not accept the License Agreement if you are a person barred from receiving the Preview under the laws of the United States or other countries including the country in which you are resident or from which you use the Preview.
+2026-11-30T15:10:29.1742141Z 
+2026-11-30T15:10:29.1743305Z 2.4 If you will use the Preview internally within your company or organization you agree to be bound by the License Agreement on behalf of your employer or other entity, and you represent and warrant that you have full legal authority to bind your employer or such entity to the License Agreement. If you do not have the requisite authority, you may not accept the License Agreement or use the Preview on behalf of your employer or other entity.
+2026-11-30T15:10:29.1744352Z 
+2026-11-30T15:10:29.1744507Z 3. Preview License from Google
+2026-11-30T15:10:29.1744732Z 
+2026-11-30T15:10:29.1745591Z 3.1 Subject to the terms of the License Agreement, Google grants you a royalty-free, non-assignable, non-exclusive, non-sublicensable, limited, revocable license to use the Preview, personally or internally within your company or organization, solely to develop applications to run on the Android platform.
+2026-11-30T15:10:29.1746311Z 
+2026-11-30T15:10:29.1747424Z 3.2 You agree that Google or third parties owns all legal right, title and interest in and to the Preview, including any Intellectual Property Rights that subsist in the Preview. "Intellectual Property Rights" means any and all rights under patent law, copyright law, trade secret law, trademark law, and any and all other proprietary rights. Google reserves all rights not expressly granted to you.
+2026-11-30T15:10:29.1748267Z 
+2026-11-30T15:10:29.1749875Z 3.3 You may not use the Preview for any purpose not expressly permitted by the License Agreement. Except to the extent required by applicable third party licenses, you may not: (a) copy (except for backup purposes), modify, adapt, redistribute, decompile, reverse engineer, disassemble, or create derivative works of the Preview or any part of the Preview; or (b) load any part of the Preview onto a mobile handset or any other hardware device except a personal computer, combine any part of the Preview with other software, or distribute any software or device incorporating a part of the Preview.
+2026-11-30T15:10:29.1751173Z 
+2026-11-30T15:10:29.1752112Z 3.4 You agree that you will not take any actions that may cause or result in the fragmentation of Android, including but not limited to distributing, participating in the creation of, or promoting in any way a software development kit derived from the Preview.
+2026-11-30T15:10:29.1752708Z 
+2026-11-30T15:10:29.1753847Z 3.5 Use, reproduction and distribution of components of the Preview licensed under an open source software license are governed solely by the terms of that open source software license and not the License Agreement. You agree to remain a licensee in good standing in regard to such open source software licenses under all the rights granted and to refrain from any actions that may terminate, suspend, or breach such rights.
+2026-11-30T15:10:29.1754777Z 
+2026-11-30T15:10:29.1756018Z 3.6 You agree that the form and nature of the Preview that Google provides may change without prior notice to you and that future versions of the Preview may be incompatible with applications developed on previous versions of the Preview. You agree that Google may stop (permanently or temporarily) providing the Preview (or any features within the Preview) to you or to users generally at Google's sole discretion, without prior notice to you.
+2026-11-30T15:10:29.1757101Z 
+2026-11-30T15:10:29.1757561Z 3.7 Nothing in the License Agreement gives you a right to use any of Google's trade names, trademarks, service marks, logos, domain names, or other distinctive brand features.
+2026-11-30T15:10:29.1758009Z 
+2026-11-30T15:10:29.1758525Z 3.8 You agree that you will not remove, obscure, or alter any proprietary rights notices (including copyright and trademark notices) that may be affixed to or contained within the Preview.
+2026-11-30T15:10:29.1758980Z 
+2026-11-30T15:10:29.1759139Z 4. Use of the Preview by You
+2026-11-30T15:10:29.1759271Z 
+2026-11-30T15:10:29.1760097Z 4.1 Google agrees that nothing in the License Agreement gives Google any right, title or interest from you (or your licensors) under the License Agreement in or to any software applications that you develop using the Preview, including any intellectual property rights that subsist in those applications.
+2026-11-30T15:10:29.1760809Z 
+2026-11-30T15:10:29.1761934Z 4.2 You agree to use the Preview and write applications only for purposes that are permitted by (a) the License Agreement, and (b) any applicable law, regulation or generally accepted practices or guidelines in the relevant jurisdictions (including any laws regarding the export of data or software to and from the United States or other relevant countries).
+2026-11-30T15:10:29.1762854Z 
+2026-11-30T15:10:29.1764881Z 4.3 You agree that if you use the Preview to develop applications, you will protect the privacy and legal rights of users. If users provide you with user names, passwords, or other login information or personal information, you must make the users aware that the information will be available to your application, and you must provide legally adequate privacy notice and protection for those users. If your application stores personal or sensitive information provided by users, it must do so securely. If users provide you with Google Account information, your application may only use that information to access the user's Google Account when, and for the limited purposes for which, each user has given you permission to do so.
+2026-11-30T15:10:29.1766517Z 
+2026-11-30T15:10:29.1767315Z 4.4 You agree that you will not engage in any activity with the Preview, including the development or distribution of an application, that interferes with, disrupts, damages, or accesses in an unauthorized manner the servers, networks, or other properties or services of Google or any third party.
+2026-11-30T15:10:29.1768042Z 
+2026-11-30T15:10:29.1768953Z 4.5 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any data, content, or resources that you create, transmit or display through Android and/or applications for Android, and for the consequences of your actions (including any loss or damage which Google may suffer) by doing so.
+2026-11-30T15:10:29.1769742Z 
+2026-11-30T15:10:29.1770809Z 4.6 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any breach of your obligations under the License Agreement, any applicable third party contract or Terms of Service, or any applicable law or regulation, and for the consequences (including any loss or damage which Google or any third party may suffer) of any such breach.
+2026-11-30T15:10:29.1771924Z 
+2026-11-30T15:10:29.1773226Z 4.7 The Preview is in development, and your testing and feedback are an important part of the development process. By using the Preview, you acknowledge that implementation of some features are still under development and that you should not rely on the Preview having the full functionality of a stable release. You agree not to publicly distribute or ship any application using this Preview as this Preview will no longer be supported after the official Android SDK is released.
+2026-11-30T15:10:29.1774345Z 
+2026-11-30T15:10:29.1774552Z 5. Your Developer Credentials
+2026-11-30T15:10:29.1774696Z 
+2026-11-30T15:10:29.1775485Z 5.1 You agree that you are responsible for maintaining the confidentiality of any developer credentials that may be issued to you by Google or which you may choose yourself and that you will be solely responsible for all applications that are developed under your developer credentials.
+2026-11-30T15:10:29.1776186Z 
+2026-11-30T15:10:29.1776293Z 6. Privacy and Information
+2026-11-30T15:10:29.1776471Z 
+2026-11-30T15:10:29.1777799Z 6.1 In order to continually innovate and improve the Preview, Google may collect certain usage statistics from the software including but not limited to a unique identifier, associated IP address, version number of the software, and information on which tools and/or services in the Preview are being used and how they are being used. Before any of this information is collected, the Preview will notify you and seek your consent. If you withhold consent, the information will not be collected.
+2026-11-30T15:10:29.1778925Z 
+2026-11-30T15:10:29.1779435Z 6.2 The data collected is examined in the aggregate to improve the Preview and is maintained in accordance with Google's Privacy Policy located at http://www.google.com/policies/privacy/.
+2026-11-30T15:10:29.1779977Z 
+2026-11-30T15:10:29.1780087Z 7. Third Party Applications
+2026-11-30T15:10:29.1780242Z 
+2026-11-30T15:10:29.1782035Z 7.1 If you use the Preview to run applications developed by a third party or that access data, content or resources provided by a third party, you agree that Google is not responsible for those applications, data, content, or resources. You understand that all data, content or resources which you may access through such third party applications are the sole responsibility of the person from which they originated and that Google is not liable for any loss or damage that you may experience as a result of the use or access of any of those third party applications, data, content, or resources.
+2026-11-30T15:10:29.1783364Z 
+2026-11-30T15:10:29.1784666Z 7.2 You should be aware the data, content, and resources presented to you through such a third party application may be protected by intellectual property rights which are owned by the providers (or by other persons or companies on their behalf). You may not modify, rent, lease, loan, sell, distribute or create derivative works based on these data, content, or resources (either in whole or in part) unless you have been specifically given permission to do so by the relevant owners.
+2026-11-30T15:10:29.1785773Z 
+2026-11-30T15:10:29.1786260Z 7.3 You acknowledge that your use of such third party applications, data, content, or resources may be subject to separate terms between you and the relevant third party.
+2026-11-30T15:10:29.1786719Z 
+2026-11-30T15:10:29.1786819Z 8. Using Google APIs
+2026-11-30T15:10:29.1786979Z 
+2026-11-30T15:10:29.1787072Z 8.1 Google APIs
+2026-11-30T15:10:29.1787239Z 
+2026-11-30T15:10:29.1788596Z 8.1.1 If you use any API to retrieve data from Google, you acknowledge that the data may be protected by intellectual property rights which are owned by Google or those parties that provide the data (or by other persons or companies on their behalf). Your use of any such API may be subject to additional Terms of Service. You may not modify, rent, lease, loan, sell, distribute or create derivative works based on this data (either in whole or in part) unless allowed by the relevant Terms of Service.
+2026-11-30T15:10:29.1789698Z 
+2026-11-30T15:10:29.1790355Z 8.1.2 If you use any API to retrieve a user's data from Google, you acknowledge and agree that you shall retrieve data only with the user's explicit consent and only when, and for the limited purposes for which, the user has given you permission to do so.
+2026-11-30T15:10:29.1790957Z 
+2026-11-30T15:10:29.1791150Z 9. Terminating the License Agreement
+2026-11-30T15:10:29.1791301Z 
+2026-11-30T15:10:29.1791713Z 9.1 the License Agreement will continue to apply until terminated by either you or Google as set out below.
+2026-11-30T15:10:29.1792108Z 
+2026-11-30T15:10:29.1792460Z 9.2 If you want to terminate the License Agreement, you may do so by ceasing your use of the Preview and any relevant developer credentials.
+2026-11-30T15:10:29.1792870Z 
+2026-11-30T15:10:29.1793205Z 9.3 Google may at any time, terminate the License Agreement, with or without cause, upon notice to you.
+2026-11-30T15:10:29.1793476Z 
+2026-11-30T15:10:29.1794370Z 9.4 The License Agreement will automatically terminate without notice or other action upon the earlier of: (A) when Google ceases to provide the Preview or certain parts of the Preview to users in the country in which you are resident or from which you use the service; and (B) Google issues a final release version of the Android SDK.
+2026-11-30T15:10:29.1795138Z 
+2026-11-30T15:10:29.1795791Z 9.5 When the License Agreement is terminated, the license granted to you in the License Agreement will terminate, you will immediately cease all use of the Preview, and the provisions of paragraphs 10, 11, 12 and 14 shall survive indefinitely.
+2026-11-30T15:10:29.1796387Z 
+2026-11-30T15:10:29.1796647Z 10. DISCLAIMERS
+2026-11-30T15:10:29.1796763Z 
+2026-11-30T15:10:29.1797338Z 10.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT YOUR USE OF THE PREVIEW IS AT YOUR SOLE RISK AND THAT THE PREVIEW IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND FROM GOOGLE.
+2026-11-30T15:10:29.1797862Z 
+2026-11-30T15:10:29.1799336Z 10.2 YOUR USE OF THE PREVIEW AND ANY MATERIAL DOWNLOADED OR OTHERWISE OBTAINED THROUGH THE USE OF THE PREVIEW IS AT YOUR OWN DISCRETION AND RISK AND YOU ARE SOLELY RESPONSIBLE FOR ANY DAMAGE TO YOUR COMPUTER SYSTEM OR OTHER DEVICE OR LOSS OF DATA THAT RESULTS FROM SUCH USE. WITHOUT LIMITING THE FOREGOING, YOU UNDERSTAND THAT THE PREVIEW IS NOT A STABLE RELEASE AND MAY CONTAIN ERRORS, DEFECTS AND SECURITY VULNERABILITIES THAT CAN RESULT IN SIGNIFICANT DAMAGE, INCLUDING THE COMPLETE, IRRECOVERABLE LOSS OF USE OF YOUR COMPUTER SYSTEM OR OTHER DEVICE.
+2026-11-30T15:10:29.1800552Z 
+2026-11-30T15:10:29.1801249Z 10.3 GOOGLE FURTHER EXPRESSLY DISCLAIMS ALL WARRANTIES AND CONDITIONS OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO THE IMPLIED WARRANTIES AND CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+2026-11-30T15:10:29.1801985Z 
+2026-11-30T15:10:29.1802094Z 11. LIMITATION OF LIABILITY
+2026-11-30T15:10:29.1802255Z 
+2026-11-30T15:10:29.1803459Z 11.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT GOOGLE, ITS SUBSIDIARIES AND AFFILIATES, AND ITS LICENSORS SHALL NOT BE LIABLE TO YOU UNDER ANY THEORY OF LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES THAT MAY BE INCURRED BY YOU, INCLUDING ANY LOSS OF DATA, WHETHER OR NOT GOOGLE OR ITS REPRESENTATIVES HAVE BEEN ADVISED OF OR SHOULD HAVE BEEN AWARE OF THE POSSIBILITY OF ANY SUCH LOSSES ARISING.
+2026-11-30T15:10:29.1804390Z 
+2026-11-30T15:10:29.1804556Z 12. Indemnification
+2026-11-30T15:10:29.1804696Z 
+2026-11-30T15:10:29.1806759Z 12.1 To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless Google, its affiliates and their respective directors, officers, employees and agents from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys’ fees) arising out of or accruing from (a) your use of the Preview, (b) any application you develop on the Preview that infringes any Intellectual Property Rights of any person or defames any person or violates their rights of publicity or privacy, and (c) any non-compliance by you of the License Agreement.
+2026-11-30T15:10:29.1808493Z 
+2026-11-30T15:10:29.1808695Z 13. Changes to the License Agreement
+2026-11-30T15:10:29.1808886Z 
+2026-11-30T15:10:29.1809519Z 13.1 Google may make changes to the License Agreement as it distributes new versions of the Preview. When these changes are made, Google will make a new version of the License Agreement available on the website where the Preview is made available.
+2026-11-30T15:10:29.1810168Z 
+2026-11-30T15:10:29.1810302Z 14. General Legal Terms
+2026-11-30T15:10:29.1810443Z 
+2026-11-30T15:10:29.1811306Z 14.1 the License Agreement constitutes the whole legal agreement between you and Google and governs your use of the Preview (excluding any services which Google may provide to you under a separate written agreement), and completely replaces any prior agreements between you and Google in relation to the Preview.
+2026-11-30T15:10:29.1812227Z 
+2026-11-30T15:10:29.1813081Z 14.2 You agree that if Google does not exercise or enforce any legal right or remedy which is contained in the License Agreement (or which Google has the benefit of under any applicable law), this will not be taken to be a formal waiver of Google's rights and that those rights or remedies will still be available to Google.
+2026-11-30T15:10:29.1813810Z 
+2026-11-30T15:10:29.1814771Z 14.3 If any court of law, having the jurisdiction to decide on this matter, rules that any provision of the License Agreement is invalid, then that provision will be removed from the License Agreement without affecting the rest of the License Agreement. The remaining provisions of the License Agreement will continue to be valid and enforceable.
+2026-11-30T15:10:29.1815631Z 
+2026-11-30T15:10:29.1816785Z 14.4 You acknowledge and agree that each member of the group of companies of which Google is the parent shall be third party beneficiaries to the License Agreement and that such other companies shall be entitled to directly enforce, and rely upon, any provision of the License Agreement that confers a benefit on (or rights in favor of) them. Other than this, no other person or company shall be third party beneficiaries to the License Agreement.
+2026-11-30T15:10:29.1817789Z 
+2026-11-30T15:10:29.1818552Z 14.5 EXPORT RESTRICTIONS. THE PREVIEW IS SUBJECT TO UNITED STATES EXPORT LAWS AND REGULATIONS. YOU MUST COMPLY WITH ALL DOMESTIC AND INTERNATIONAL EXPORT LAWS AND REGULATIONS THAT APPLY TO THE PREVIEW. THESE LAWS INCLUDE RESTRICTIONS ON DESTINATIONS, END USERS AND END USE.
+2026-11-30T15:10:29.1819188Z 
+2026-11-30T15:10:29.1820049Z 14.6 The License Agreement may not be assigned or transferred by you without the prior written approval of Google, and any attempted assignment without such approval will be void. You shall not delegate your responsibilities or obligations under the License Agreement without the prior written approval of Google.
+2026-11-30T15:10:29.1820785Z 
+2026-11-30T15:10:29.1822465Z 14.7 The License Agreement, and your relationship with Google under the License Agreement, shall be governed by the laws of the State of California without regard to its conflict of laws provisions. You and Google agree to submit to the exclusive jurisdiction of the courts located within the county of Santa Clara, California to resolve any legal matter arising from the License Agreement. Notwithstanding this, you agree that Google shall still be allowed to apply for injunctive remedies (or an equivalent type of urgent legal relief) in any jurisdiction.
+2026-11-30T15:10:29.1823757Z 
+2026-11-30T15:10:29.1823845Z June 2014.
+2026-11-30T15:10:29.1824115Z ---------------------------------------
+2026-11-30T15:10:29.1824379Z Accept? (y/N): 
+2026-11-30T15:10:29.1824683Z 5/7: License google-gdk-license:
+2026-11-30T15:10:29.1824929Z ---------------------------------------
+2026-11-30T15:10:29.1825356Z This is a Developer Preview of the GDK that is subject to change.
+2026-11-30T15:10:29.1825606Z 
+2026-11-30T15:10:29.1825704Z Terms and Conditions
+2026-11-30T15:10:29.1825838Z 
+2026-11-30T15:10:29.1825998Z This is the Glass Development Kit License Agreement.
+2026-11-30T15:10:29.1826206Z 
+2026-11-30T15:10:29.1826316Z 1. Introduction
+2026-11-30T15:10:29.1826422Z 
+2026-11-30T15:10:29.1827504Z 1.1 The Glass Development Kit (referred to in this License Agreement as the "GDK" and specifically including the Android system files, packaged APIs, and GDK library files, if and when they are made available) is licensed to you subject to the terms of this License Agreement. This License Agreement forms a legally binding contract between you and Google in relation to your use of the GDK.
+2026-11-30T15:10:29.1828493Z 
+2026-11-30T15:10:29.1828752Z 1.2 "Glass" means Glass devices and the Glass software stack for use on Glass devices.
+2026-11-30T15:10:29.1829026Z 
+2026-11-30T15:10:29.1829031Z 
+2026-11-30T15:10:29.1829643Z 1.3 "Android" means the Android software stack for devices, as made available under the Android Open Source Project, which is located at the following URL: http://source.android.com/, as updated from time to time.
+2026-11-30T15:10:29.1830221Z 
+2026-11-30T15:10:29.1830646Z 1.4 "Google" means Google Inc., a Delaware corporation with principal place of business at 1600 Amphitheatre Parkway, Mountain View, CA 94043, United States.
+2026-11-30T15:10:29.1831056Z 
+2026-11-30T15:10:29.1831177Z 2. Accepting this License Agreement
+2026-11-30T15:10:29.1831351Z 
+2026-11-30T15:10:29.1831879Z 2.1 In order to use the GDK, you must first agree to this License Agreement. You may not use the GDK if you do not accept this License Agreement.
+2026-11-30T15:10:29.1832236Z 
+2026-11-30T15:10:29.1832507Z 2.2 By clicking to accept, you hereby agree to the terms of this License Agreement.
+2026-11-30T15:10:29.1832806Z 
+2026-11-30T15:10:29.1833441Z 2.3 You may not use the GDK and may not accept the License Agreement if you are a person barred from receiving the GDK under the laws of the United States or other countries including the country in which you are resident or from which you use the GDK.
+2026-11-30T15:10:29.1834017Z 
+2026-11-30T15:10:29.1835010Z 2.4 If you are agreeing to be bound by this License Agreement on behalf of your employer or other entity, you represent and warrant that you have full legal authority to bind your employer or such entity to this License Agreement. If you do not have the requisite authority, you may not accept the License Agreement or use the GDK on behalf of your employer or other entity.
+2026-11-30T15:10:29.1835834Z 
+2026-11-30T15:10:29.1835937Z 3. GDK License from Google
+2026-11-30T15:10:29.1836160Z 
+2026-11-30T15:10:29.1837008Z 3.1 Subject to the terms of this License Agreement, Google grants you a limited, worldwide, royalty-free, non-assignable and non-exclusive license to use the GDK solely to develop applications to run on the Glass platform for Glass devices.
+2026-11-30T15:10:29.1837826Z 
+2026-11-30T15:10:29.1839208Z 3.2 You agree that Google or third parties own all legal right, title and interest in and to the GDK, including any Intellectual Property Rights that subsist in the GDK. "Intellectual Property Rights" means any and all rights under patent law, copyright law, trade secret law, trademark law, and any and all other proprietary rights. Google reserves all rights not expressly granted to you.
+2026-11-30T15:10:29.1840375Z 
+2026-11-30T15:10:29.1842896Z 3.3 You may not use the GDK for any purpose not expressly permitted by this License Agreement. Except to the extent required by applicable third party licenses, you may not: (a) copy (except for backup purposes), modify, adapt, redistribute, decompile, reverse engineer, disassemble, or create derivative works of the GDK or any part of the GDK; or (b) load any part of the GDK onto a mobile handset or wearable computing device or any other hardware device except a Glass device personal computer, combine any part of the GDK with other software, or distribute any software or device incorporating a part of the GDK.
+2026-11-30T15:10:29.1844933Z 
+2026-11-30T15:10:29.1845871Z 3.4 You agree that you will not take any actions that may cause or result in the fragmentation of Glass, including but not limited to distributing, participating in the creation of, or promoting in any way a software development kit derived from the GDK.
+2026-11-30T15:10:29.1846646Z 
+2026-11-30T15:10:29.1847395Z 3.5 Use, reproduction and distribution of components of the GDK licensed under an open source software license are governed solely by the terms of that open source software license and not this License Agreement.
+2026-11-30T15:10:29.1848091Z 
+2026-11-30T15:10:29.1849502Z 3.6 You agree that the form and nature of the GDK that Google provides may change without prior notice to you and that future versions of the GDK may be incompatible with applications developed on previous versions of the GDK. You agree that Google may stop (permanently or temporarily) providing the GDK (or any features within the GDK) to you or to users generally at Google's sole discretion, without prior notice to you.
+2026-11-30T15:10:29.1850447Z 
+2026-11-30T15:10:29.1850902Z 3.7 Nothing in this License Agreement gives you a right to use any of Google's trade names, trademarks, service marks, logos, domain names, or other distinctive brand features.
+2026-11-30T15:10:29.1851329Z 
+2026-11-30T15:10:29.1852127Z 3.8 You agree that you will not remove, obscure, or alter any proprietary rights notices (including copyright and trademark notices) that may be affixed to or contained within the GDK.
+2026-11-30T15:10:29.1852573Z 
+2026-11-30T15:10:29.1852578Z 
+2026-11-30T15:10:29.1853577Z 3.9 Your use of any Android system files, packaged APIs, or other components of the GDK which are part of the Android Software Development Kit is subject to the terms of the Android Software Development Kit License Agreement located at http://developer.android.com/sdk/terms.html. These terms are hereby incorporated by reference into this License Agreement.
+2026-11-30T15:10:29.1854493Z 
+2026-11-30T15:10:29.1854580Z 4. Use of the GDK by You
+2026-11-30T15:10:29.1854761Z 
+2026-11-30T15:10:29.1855494Z 4.1 Google agrees that it obtains no right, title or interest from you (or your licensors) under this License Agreement in or to any software applications that you develop using the GDK, including any intellectual property rights that subsist in those applications.
+2026-11-30T15:10:29.1856080Z 
+2026-11-30T15:10:29.1857563Z 4.2 You agree to use the GDK and write applications only for purposes that are permitted by (a) this License Agreement, (b) the Glass Platform Developer Policies (located at https://developers.google.com/glass/policies, and hereby incorporated into this License Agreement by reference), and (c) any applicable law, regulation or generally accepted practices or guidelines in the relevant jurisdictions (including any laws regarding the export of data or software to and from the United States or other relevant countries).
+2026-11-30T15:10:29.1858780Z 
+2026-11-30T15:10:29.1860915Z 4.3 You agree that if you use the GDK to develop applications for general public users, you will protect the privacy and legal rights of those users. If the users provide you with user names, passwords, or other login information or personal information, you must make the users aware that the information will be available to your application, and you must provide legally adequate privacy notice and protection for those users. If your application stores personal or sensitive information provided by users, it must do so securely. If the user provides your application with Google Account information, your application may only use that information to access the user's Google Account when, and for the limited purposes for which, the user has given you permission to do so.
+2026-11-30T15:10:29.1862804Z 
+2026-11-30T15:10:29.1863704Z 4.4 You agree that you will not engage in any activity with the GDK, including the development or distribution of an application, that interferes with, disrupts, damages, or accesses in an unauthorized manner the servers, networks, or other properties or services of any third party including, but not limited to, Google.
+2026-11-30T15:10:29.1864417Z 
+2026-11-30T15:10:29.1865362Z 4.5 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any data, content, or resources that you create, transmit or display through Glass and/or applications for Glass, and for the consequences of your actions (including any loss or damage which Google may suffer) by doing so.
+2026-11-30T15:10:29.1866166Z 
+2026-11-30T15:10:29.1867248Z 4.6 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any breach of your obligations under this License Agreement, any applicable third party contract or Terms of Service, or any applicable law or regulation, and for the consequences (including any loss or damage which Google or any third party may suffer) of any such breach.
+2026-11-30T15:10:29.1868122Z 
+2026-11-30T15:10:29.1868127Z 
+2026-11-30T15:10:29.1869865Z 4.7 The GDK is in development, and your testing and feedback are an important part of the development process. By using the GDK, you acknowledge that implementation of some features are still under development and that you should not rely on the GDK, Glass devices, Glass system software, Google Mirror API, or Glass services having the full functionality of a stable release.
+2026-11-30T15:10:29.1870745Z 
+2026-11-30T15:10:29.1870873Z 5. Your Developer Credentials
+2026-11-30T15:10:29.1871034Z 
+2026-11-30T15:10:29.1871934Z 5.1 You agree that you are responsible for maintaining the confidentiality of any developer credentials that may be issued to you by Google or which you may choose yourself and that you will be solely responsible for all applications that are developed under your developer credentials.
+2026-11-30T15:10:29.1872716Z 
+2026-11-30T15:10:29.1872907Z 6. Privacy and Information
+2026-11-30T15:10:29.1873086Z 
+2026-11-30T15:10:29.1873090Z 
+2026-11-30T15:10:29.1874359Z 6.1 In order to continually innovate and improve the GDK, Google may collect certain usage statistics from the software including but not limited to a unique identifier, associated IP address, version number of the software, and information on which tools and/or services in the GDK are being used and how they are being used. Before any of this information is collected, the GDK will notify you and seek your consent. If you withhold consent, the information will not be collected.
+2026-11-30T15:10:29.1875407Z 
+2026-11-30T15:10:29.1875813Z 6.2 The data collected is examined in the aggregate to improve the GDK and is maintained in accordance with Google's Privacy Policy.
+2026-11-30T15:10:29.1876188Z 
+2026-11-30T15:10:29.1876294Z 7. Third Party Applications
+2026-11-30T15:10:29.1876457Z 
+2026-11-30T15:10:29.1878053Z 7.1 If you use the GDK to run applications developed by a third party or that access data, content or resources provided by a third party, you agree that Google is not responsible for those applications, data, content, or resources. You understand that all data, content or resources which you may access through such third party applications are the sole responsibility of the person from which they originated and that Google is not liable for any loss or damage that you may experience as a result of the use or access of any of those third party applications, data, content, or resources.
+2026-11-30T15:10:29.1879457Z 
+2026-11-30T15:10:29.1880967Z 7.2 You should be aware the data, content, and resources presented to you through such a third party application may be protected by intellectual property rights which are owned by the providers (or by other persons or companies on their behalf). You may not modify, rent, lease, loan, sell, distribute or create derivative works based on these data, content, or resources (either in whole or in part) unless you have been specifically given permission to do so by the relevant owners.
+2026-11-30T15:10:29.1882520Z 
+2026-11-30T15:10:29.1883492Z 7.3 You acknowledge that your use of such third party applications, data, content, or resources may be subject to separate terms between you and the relevant third party. In that case, this License Agreement does not affect your legal relationship with these third parties.
+2026-11-30T15:10:29.1884333Z 
+2026-11-30T15:10:29.1884545Z 8. Using Google APIs
+2026-11-30T15:10:29.1884736Z 
+2026-11-30T15:10:29.1884849Z 8.1 Google APIs
+2026-11-30T15:10:29.1885013Z 
+2026-11-30T15:10:29.1886938Z 8.1.1 If you use any API to retrieve data from Google, you acknowledge that the data may be protected by intellectual property rights which are owned by Google or those parties that provide the data (or by other persons or companies on their behalf). Your use of any such API may be subject to additional Terms of Service. You may not modify, rent, lease, loan, sell, distribute or create derivative works based on this data (either in whole or in part) unless allowed by the relevant Terms of Service.
+2026-11-30T15:10:29.1888329Z 
+2026-11-30T15:10:29.1889235Z 8.1.2 If you use any API to retrieve a user's data from Google, you acknowledge and agree that you shall retrieve data only with the user's explicit consent and only when, and for the limited purposes for which, the user has given you permission to do so.
+2026-11-30T15:10:29.1889980Z 
+2026-11-30T15:10:29.1890206Z 9. Terminating this License Agreement
+2026-11-30T15:10:29.1890392Z 
+2026-11-30T15:10:29.1890805Z 9.1 This License Agreement will continue to apply until terminated by either you or Google as set out below.
+2026-11-30T15:10:29.1891147Z 
+2026-11-30T15:10:29.1892134Z 9.2 If you want to terminate this License Agreement, you may do so by ceasing your use of the GDK and any relevant developer credentials.
+2026-11-30T15:10:29.1892780Z 
+2026-11-30T15:10:29.1895667Z 9.3 Google may at any time, terminate this License Agreement with you if: (A) you have breached any provision of this License Agreement; or (B) Google is required to do so by law; or (C) the partner with whom Google offered certain parts of GDK (such as APIs) to you has terminated its relationship with Google or ceased to offer certain parts of the GDK to you; or (D) Google decides to no longer provide the GDK or certain parts of the GDK to users in the country in which you are resident or from which you use the service, or the provision of the GDK or certain GDK services to you by Google is, in Google's sole discretion, no longer commercially viable.
+2026-11-30T15:10:29.1897981Z 
+2026-11-30T15:10:29.1899809Z 9.4 When this License Agreement comes to an end, all of the legal rights, obligations and liabilities that you and Google have benefited from, been subject to (or which have accrued over time whilst this License Agreement has been in force) or which are expressed to continue indefinitely, shall be unaffected by this cessation, and the provisions of paragraph 14.7 shall continue to apply to such rights, obligations and liabilities indefinitely.
+2026-11-30T15:10:29.1901111Z 
+2026-11-30T15:10:29.1901326Z 10. DISCLAIMER OF WARRANTIES
+2026-11-30T15:10:29.1901663Z 
+2026-11-30T15:10:29.1902344Z 10.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT YOUR USE OF THE GDK IS AT YOUR SOLE RISK AND THAT THE GDK IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND FROM GOOGLE.
+2026-11-30T15:10:29.1903035Z 
+2026-11-30T15:10:29.1904011Z 10.2 YOUR USE OF THE GDK AND ANY MATERIAL DOWNLOADED OR OTHERWISE OBTAINED THROUGH THE USE OF THE GDK IS AT YOUR OWN DISCRETION AND RISK AND YOU ARE SOLELY RESPONSIBLE FOR ANY DAMAGE TO YOUR COMPUTER SYSTEM OR OTHER DEVICE OR LOSS OF DATA THAT RESULTS FROM SUCH USE.
+2026-11-30T15:10:29.1904932Z 
+2026-11-30T15:10:29.1905993Z 10.3 GOOGLE FURTHER EXPRESSLY DISCLAIMS ALL WARRANTIES AND CONDITIONS OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO THE IMPLIED WARRANTIES AND CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+2026-11-30T15:10:29.1906935Z 
+2026-11-30T15:10:29.1907143Z 11. LIMITATION OF LIABILITY
+2026-11-30T15:10:29.1907397Z 
+2026-11-30T15:10:29.1909232Z 11.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT GOOGLE, ITS SUBSIDIARIES AND AFFILIATES, AND ITS LICENSORS SHALL NOT BE LIABLE TO YOU UNDER ANY THEORY OF LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES THAT MAY BE INCURRED BY YOU, INCLUDING ANY LOSS OF DATA, WHETHER OR NOT GOOGLE OR ITS REPRESENTATIVES HAVE BEEN ADVISED OF OR SHOULD HAVE BEEN AWARE OF THE POSSIBILITY OF ANY SUCH LOSSES ARISING.
+2026-11-30T15:10:29.1910762Z 
+2026-11-30T15:10:29.1910940Z 12. Indemnification
+2026-11-30T15:10:29.1911100Z 
+2026-11-30T15:10:29.1914560Z 12.1 To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless Google, its affiliates and their respective directors, officers, employees and agents from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from (a) your use of the GDK, (b) any application you develop on the GDK that infringes any copyright, trademark, trade secret, trade dress, patent or other intellectual property right of any person or defames any person or violates their rights of publicity or privacy, and (c) any non-compliance by you with this License Agreement.
+2026-11-30T15:10:29.1917038Z 
+2026-11-30T15:10:29.1917240Z 13. Changes to the License Agreement
+2026-11-30T15:10:29.1917439Z 
+2026-11-30T15:10:29.1918305Z 13.1 Google may make changes to the License Agreement as it distributes new versions of the GDK. When these changes are made, Google will make a new version of the License Agreement available on the website where the GDK is made available.
+2026-11-30T15:10:29.1919098Z 
+2026-11-30T15:10:29.1919203Z 14. General Legal Terms
+2026-11-30T15:10:29.1919360Z 
+2026-11-30T15:10:29.1920759Z 14.1 This License Agreement constitutes the whole legal agreement between you and Google and governs your use of the GDK (excluding any services which Google may provide to you under a separate written agreement), and completely replaces any prior agreements between you and Google in relation to the GDK.
+2026-11-30T15:10:29.1921800Z 
+2026-11-30T15:10:29.1923135Z 14.2 You agree that if Google does not exercise or enforce any legal right or remedy which is contained in this License Agreement (or which Google has the benefit of under any applicable law), this will not be taken to be a formal waiver of Google's rights and that those rights or remedies will still be available to Google.
+2026-11-30T15:10:29.1924178Z 
+2026-11-30T15:10:29.1925530Z 14.3 If any court of law, having the jurisdiction to decide on this matter, rules that any provision of this License Agreement is invalid, then that provision will be removed from this License Agreement without affecting the rest of this License Agreement. The remaining provisions of this License Agreement will continue to be valid and enforceable.
+2026-11-30T15:10:29.1926671Z 
+2026-11-30T15:10:29.1928421Z 14.4 You acknowledge and agree that each member of the group of companies of which Google is the parent shall be third party beneficiaries to this License Agreement and that such other companies shall be entitled to directly enforce, and rely upon, any provision of this License Agreement that confers a benefit on (or rights in favor of) them. Other than this, no other person or company shall be third party beneficiaries to this License Agreement.
+2026-11-30T15:10:29.1929864Z 
+2026-11-30T15:10:29.1930890Z 14.5 EXPORT RESTRICTIONS. THE GDK IS SUBJECT TO UNITED STATES EXPORT LAWS AND REGULATIONS. YOU MUST COMPLY WITH ALL DOMESTIC AND INTERNATIONAL EXPORT LAWS AND REGULATIONS THAT APPLY TO THE GDK. THESE LAWS INCLUDE RESTRICTIONS ON DESTINATIONS, END USERS AND END USE.
+2026-11-30T15:10:29.1931921Z 
+2026-11-30T15:10:29.1933265Z 14.6 The rights granted in this License Agreement may not be assigned or transferred by either you or Google without the prior written approval of the other party. Neither you nor Google shall be permitted to delegate their responsibilities or obligations under this License Agreement without the prior written approval of the other party.
+2026-11-30T15:10:29.1934441Z 
+2026-11-30T15:10:29.1936677Z 14.7 This License Agreement, and your relationship with Google under this License Agreement, shall be governed by the laws of the State of California without regard to its conflict of laws provisions. You and Google agree to submit to the exclusive jurisdiction of the courts located within the county of Santa Clara, California to resolve any legal matter arising from this License Agreement. Notwithstanding this, you agree that Google shall still be allowed to apply for injunctive remedies (or an equivalent type of urgent legal relief) in any jurisdiction.
+2026-11-30T15:10:29.1938483Z 
+2026-11-30T15:10:29.1938649Z November 19, 2013
+2026-11-30T15:10:29.1939021Z ---------------------------------------
+2026-11-30T15:10:29.1939391Z Accept? (y/N): 
+2026-11-30T15:10:29.1939729Z 6/7: License microxr-sysimage-license:
+2026-11-30T15:10:29.1940175Z ---------------------------------------
+2026-11-30T15:10:29.1941386Z To get started with the microXR Emulator System Image SDK, you must agree to the following terms and conditions. As described below, please note that this is a preview, emulated version of microXR, subject to change, that you use at your own risk.
+2026-11-30T15:10:29.1942756Z 
+2026-11-30T15:10:29.1943348Z This is the microXR Emulator System Image SDK License Agreement 1. Introduction
+2026-11-30T15:10:29.1943984Z 
+2026-11-30T15:10:29.1946603Z 1.1 The microXR Emulator System Image SDK (referred to in the License Agreement as the "SDK" and specifically including the Android system files,, packaged APIs, library files (if and when they are made available), and Google applications and APIs add-ons) is licensed to you subject to the terms of the License Agreement. The License Agreement forms a legally binding contract between you and Google in relation to your use of the SDK.
+2026-11-30T15:10:29.1948487Z 
+2026-11-30T15:10:29.1949662Z 1.2 "Android" means the Android software stack for devices, as made available under the Android Open Source Project, which is located at the following URL: https://source.android.com/, as updated from time to time.
+2026-11-30T15:10:29.1950572Z 
+2026-11-30T15:10:29.1951762Z 1.3 "Google" means Google LLC, organized under the laws of the State of Delaware, USA, and operating under the laws of the USA with principal place of business at 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA.
+2026-11-30T15:10:29.1952555Z 
+2026-11-30T15:10:29.1952560Z 
+2026-11-30T15:10:29.1952757Z 2. Accepting this License Agreement
+2026-11-30T15:10:29.1953002Z 
+2026-11-30T15:10:29.1953753Z 2.1 In order to use the SDK, you must first agree to the License Agreement. You may not use the SDK if you do not accept the License Agreement.
+2026-11-30T15:10:29.1954363Z 
+2026-11-30T15:10:29.1954855Z 2.2 By clicking to accept and/or using this SDK, you hereby agree to the terms of the License Agreement.
+2026-11-30T15:10:29.1955383Z 
+2026-11-30T15:10:29.1956546Z 2.3 You may not use the SDK and may not accept the License Agreement if you are a person barred from receiving the SDK under the laws of the United States or other countries, including the country in which you are resident or from which you use the SDK.
+2026-11-30T15:10:29.1957484Z 
+2026-11-30T15:10:29.1959321Z 2.4 If you are agreeing to be bound by the License Agreement on behalf of your employer or other entity, you represent and warrant that you have full legal authority to bind your employer or such entity to the License Agreement. If you do not have the requisite authority, you may not accept the License Agreement or use the SDK on behalf of your employer or other entity. 3. SDK License from Google
+2026-11-30T15:10:29.1960807Z 
+2026-11-30T15:10:29.1962330Z 3.1 Subject to the terms of the License Agreement, Google grants you a limited, worldwide, royalty-free, non-assignable, non-exclusive, and non-sublicensable license to use the SDK solely to develop applications for microXR and/or Android XR.
+2026-11-30T15:10:29.1963346Z 
+2026-11-30T15:10:29.1964594Z 3.2 You may not use this SDK to develop applications for other platforms or to develop another SDK. You are of course free to develop applications for other platforms provided that this SDK is not used for that purpose.
+2026-11-30T15:10:29.1965446Z 
+2026-11-30T15:10:29.1967424Z 3.3 You agree that Google or third parties own all legal right, title and interest in and to the SDK, including any Intellectual Property Rights that subsist in the SDK. "Intellectual Property Rights" means any and all rights under patent law, copyright law, trade secret law, trademark law, and any and all other proprietary rights. Google reserves all rights not expressly granted to you.
+2026-11-30T15:10:29.1968910Z 
+2026-11-30T15:10:29.1971240Z 3.4 You may not use the SDK for any purpose not expressly permitted by the License Agreement. Except to the extent required by applicable third party licenses, you may not (a) copy (except for backup purposes), modify, adapt, redistribute, decompile, reverse engineer, disassemble, or create derivative works of the SDK or any part of the SDK; or (b) load any part of the SDK onto a mobile handset or any other hardware device except a personal computer, combine any part of the SDK with other software, or distribute any software or device incorporating a part of the SDK.
+2026-11-30T15:10:29.1973689Z 
+2026-11-30T15:10:29.1976519Z 3.5 Use, reproduction and distribution of components of the SDK licensed under an open source software license are governed solely by the terms of that open source software license and not the License Agreement. You agree to remain a licensee in good standing in regard to such open source software licenses under all the rights granted and to refrain from any actions that may terminate, suspend, or breach such rights.
+2026-11-30T15:10:29.1979626Z 
+2026-11-30T15:10:29.1983420Z 3.6 You agree that the form and nature of the SDK that Google provides may change without prior notice to you and that future versions of the SDK may be incompatible with applications developed on previous versions of the SDK. You agree that Google may stop (permanently or temporarily) providing the SDK (or any features within the SDK) to you or to users generally at Google's sole discretion, without prior notice to you.
+2026-11-30T15:10:29.1985392Z 
+2026-11-30T15:10:29.1986378Z 3.7 Nothing in the License Agreement gives you a right to use any of Google's trade names, trademarks, service marks, logos, domain names, or other distinctive brand features.
+2026-11-30T15:10:29.1987287Z 
+2026-11-30T15:10:29.1988477Z 3.8 You agree that you will not remove, obscure, or alter any proprietary rights notices (including copyright and trademark notices) that may be affixed to or contained within the SDK.
+2026-11-30T15:10:29.1989588Z 
+2026-11-30T15:10:29.1989821Z 4. Use of the SDK by You
+2026-11-30T15:10:29.1990211Z 
+2026-11-30T15:10:29.1992322Z 4.1 Google agrees that it obtains no right, title or interest from you (or your licensors) under the License Agreement in or to any software applications that you develop using the SDK, including any intellectual property rights that subsist in those applications.
+2026-11-30T15:10:29.1994265Z 
+2026-11-30T15:10:29.1996449Z 4.2 You agree to use the SDK and write applications only for purposes that are permitted by (a) the License Agreement and (b) any applicable law, regulation or generally accepted practices or guidelines in the relevant jurisdictions (including any laws regarding the export of data or software to and from the United States or other relevant countries).
+2026-11-30T15:10:29.1997998Z 
+2026-11-30T15:10:29.2001858Z 4.3 You agree that if you use the SDK to develop applications for general public users, you will protect the privacy and legal rights of those users. If the users provide you with user names, passwords, or other login information or personal information, you must make the users aware that the information will be available to your application, and you must provide legally adequate privacy notice and protection for those users. If your application stores personal or sensitive information provided by users, it must do so securely. If the user provides your application with Google Account information, your application may only use that information to access the user's Google Account when, and for the limited purposes for which, the user has given you permission to do so.
+2026-11-30T15:10:29.2004785Z 
+2026-11-30T15:10:29.2006660Z 4.4 You agree that you will not engage in any activity with the SDK, including the development or distribution of an application, that interferes with, disrupts, damages, or accesses in an unauthorized manner the servers, networks, or other properties or services of any third party including, but not limited to, Google or any mobile communications carrier.
+2026-11-30T15:10:29.2007992Z 
+2026-11-30T15:10:29.2009582Z 4.5 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any data, content, or resources that you create, transmit or display through Android and/or applications for Android, and for the consequences of your actions (including any loss or damage which Google may suffer) by doing so.
+2026-11-30T15:10:29.2010809Z 
+2026-11-30T15:10:29.2012982Z 4.6 You agree that you are solely responsible for (and that Google has no responsibility to you or to any third party for) any breach of your obligations under the License Agreement, any applicable third party contract or Terms of Service, or any applicable law or regulation, and for the consequences (including any loss or damage which Google or any third party may suffer) of any such breach.
+2026-11-30T15:10:29.2014902Z 
+2026-11-30T15:10:29.2016168Z 4.7 The SDK is in development, and your testing and feedback are an important part of the development process. By using the SDK, you acknowledge that implementation of some features are still under development and that you should not rely on the SDK having the full functionality of a stable release.
+2026-11-30T15:10:29.2017304Z 
+2026-11-30T15:10:29.2017517Z 5. Your Developer Credentials
+2026-11-30T15:10:29.2017832Z 
+2026-11-30T15:10:29.2019335Z 5.1 You agree that you are responsible for maintaining the confidentiality of any developer credentials that may be issued to you by Google or which you may choose yourself and that you will be solely responsible for all applications that are developed under your developer credentials. 6. Privacy and Information
+2026-11-30T15:10:29.2020636Z 
+2026-11-30T15:10:29.2023224Z 6.1 In order to continually innovate and improve the SDK, Google may collect certain usage statistics from the software including but not limited to a unique identifier, associated IP address, version number of the software, and information on which tools and/or services in the SDK are being used and how they are being used. Before any of this information is collected, the SDK will notify you and seek your consent. If you withhold consent, the information will not be collected.
+2026-11-30T15:10:29.2025207Z 
+2026-11-30T15:10:29.2026267Z 6.2 The data collected is examined in the aggregate to improve the SDK and is maintained in accordance with Google's Privacy Policy, which is located at the following URL: https://policies.google.com/privacy
+2026-11-30T15:10:29.2027216Z 
+2026-11-30T15:10:29.2027827Z 6.3 Anonymized and aggregated sets of the data may be shared with Google partners to improve the SDK. 7. Third Party Applications
+2026-11-30T15:10:29.2028773Z 
+2026-11-30T15:10:29.2032333Z 7.1 If you use the SDK to run applications developed by a third party or that access data, content or resources provided by a third party, you agree that Google is not responsible for those applications, data, content, or resources. You understand that all data, content or resources which you may access through such third party applications are the sole responsibility of the person from which they originated and that Google is not liable for any loss or damage that you may experience as a result of the use or access of any of those third party applications, data, content, or resources.
+2026-11-30T15:10:29.2034400Z 
+2026-11-30T15:10:29.2036403Z 7.2 You should be aware that the data, content, and resources presented to you through such a third party application may be protected by intellectual property rights which are owned by the providers (or by other persons or companies on their behalf). You may not modify, rent, lease, loan, sell, distribute or create derivative works based on these data, content, or resources (either in whole or in part) unless you have been specifically given permission to do so by the relevant owners.
+2026-11-30T15:10:29.2038660Z 
+2026-11-30T15:10:29.2040953Z 7.3 You acknowledge that your use of such third party applications, data, content, or resources may be subject to separate terms between you and the relevant third party. In that case, the License Agreement does not affect your legal relationship with these third parties. 8. Using Android APIs
+2026-11-30T15:10:29.2042824Z 
+2026-11-30T15:10:29.2043080Z 8.1 Google Data APIs
+2026-11-30T15:10:29.2043428Z 
+2026-11-30T15:10:29.2046245Z 8.1.1 If you use any API to retrieve data from Google, you acknowledge that the data may be protected by intellectual property rights which are owned by Google or those parties that provide the data (or by other persons or companies on their behalf). Your use of any such API may be subject to additional Terms of Service. You may not modify, rent, lease, loan, sell, distribute or create derivative works based on this data (either in whole or in part) unless allowed by the relevant Terms of Service.
+2026-11-30T15:10:29.2048734Z 
+2026-11-30T15:10:29.2053710Z 8.1.2 If you use any API to retrieve a user's data from Google, you acknowledge and agree that you shall retrieve data only with the user's explicit consent and only when, and for the limited purposes for which, the user has given you permission to do so. If you use the Android Recognition Service API, documented at the following URL: https://developer.android.com/reference/android/speech/RecognitionService, as updated from time to time, you acknowledge that the use of the API is subject to the Data Processing Addendum for Products where Google is a Data Processor, which is located at the following URL: https://privacy.google.com/businesses/gdprprocessorterms/, as updated from time to time. By clicking to accept, you hereby agree to the terms of the Data Processing Addendum for Products where Google is a Data Processor.
+2026-11-30T15:10:29.2057263Z 
+2026-11-30T15:10:29.2057555Z 9. Terminating this License Agreement
+2026-11-30T15:10:29.2057830Z 
+2026-11-30T15:10:29.2058409Z 9.1 The License Agreement will continue to apply until terminated by either you or Google as set out below.
+2026-11-30T15:10:29.2059029Z 
+2026-11-30T15:10:29.2059696Z 9.2 If you want to terminate the License Agreement, you may do so by ceasing your use of the SDK and any relevant developer credentials.
+2026-11-30T15:10:29.2060284Z 
+2026-11-30T15:10:29.2063944Z 9.3 Google may at any time, terminate the License Agreement with you if: (A) you have breached any provision of the License Agreement; or (B) Google is required to do so by law; or (C) the partner with whom Google offered certain parts of SDK (such as APIs) to you has terminated its relationship with Google or ceased to offer certain parts of the SDK to you; or (D) Google decides to no longer provide the SDK or certain parts of the SDK to users in the country in which you are resident or from which you use the service, or the provision of the SDK or certain SDK services to you by Google is, in Google's sole discretion, no longer commercially viable.
+2026-11-30T15:10:29.2066716Z 
+2026-11-30T15:10:29.2069077Z 9.4 When the License Agreement comes to an end, all of the legal rights, obligations and liabilities that you and Google have benefited from, been subject to (or which have accrued over time whilst the License Agreement has been in force) or which are expressed to continue indefinitely, shall be unaffected by this cessation, and the provisions of paragraph 14.7 shall continue to apply to such rights, obligations and liabilities indefinitely.
+2026-11-30T15:10:29.2071199Z 
+2026-11-30T15:10:29.2071394Z 10. DISCLAIMER OF WARRANTIES
+2026-11-30T15:10:29.2071845Z 
+2026-11-30T15:10:29.2072764Z 10.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT YOUR USE OF THE SDK IS AT YOUR SOLE RISK AND THAT THE SDK IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND FROM GOOGLE.
+2026-11-30T15:10:29.2073597Z 
+2026-11-30T15:10:29.2075203Z 10.2 YOUR USE OF THE SDK AND ANY MATERIAL DOWNLOADED OR OTHERWISE OBTAINED THROUGH THE USE OF THE SDK IS AT YOUR OWN DISCRETION AND RISK AND YOU ARE SOLELY RESPONSIBLE FOR ANY DAMAGE TO YOUR COMPUTER SYSTEM OR OTHER DEVICE OR LOSS OF DATA THAT RESULTS FROM SUCH USE.
+2026-11-30T15:10:29.2076220Z 
+2026-11-30T15:10:29.2077779Z 10.3 GOOGLE FURTHER EXPRESSLY DISCLAIMS ALL WARRANTIES AND CONDITIONS OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO THE IMPLIED WARRANTIES AND CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. 11. LIMITATION OF LIABILITY
+2026-11-30T15:10:29.2079107Z 
+2026-11-30T15:10:29.2081439Z 11.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT GOOGLE, ITS SUBSIDIARIES AND AFFILIATES, AND ITS LICENSORS SHALL NOT BE LIABLE TO YOU UNDER ANY THEORY OF LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES THAT MAY BE INCURRED BY YOU, INCLUDING ANY LOSS OF DATA, WHETHER OR NOT GOOGLE OR ITS REPRESENTATIVES HAVE BEEN ADVISED OF OR SHOULD HAVE BEEN AWARE OF THE POSSIBILITY OF ANY SUCH LOSSES ARISING.
+2026-11-30T15:10:29.2083395Z 
+2026-11-30T15:10:29.2083678Z 12. Indemnification
+2026-11-30T15:10:29.2084248Z 
+2026-11-30T15:10:29.2087678Z 12.1 To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless Google, its affiliates and their respective directors, officers, employees and agents from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from (a) your use of the SDK, (b) any application you develop on the SDK that infringes any copyright, trademark, trade secret, trade dress, patent or other intellectual property right of any person or defames any person or violates their rights of publicity or privacy, and (c) any non-compliance by you with the License Agreement.
+2026-11-30T15:10:29.2091025Z 
+2026-11-30T15:10:29.2091319Z 13. Changes to the License Agreement
+2026-11-30T15:10:29.2091880Z 
+2026-11-30T15:10:29.2093175Z 13.1 Google may make changes to the License Agreement as it distributes new versions of the SDK. When these changes are made, Google will make a new version of the License Agreement available on the website where the SDK is made available.
+2026-11-30T15:10:29.2094191Z 
+2026-11-30T15:10:29.2094394Z 14. General Legal Terms
+2026-11-30T15:10:29.2094619Z 
+2026-11-30T15:10:29.2096283Z 14.1 The License Agreement constitutes the whole legal agreement between you and Google and governs your use of the SDK (excluding any services which Google may provide to you under a separate written agreement), and completely replaces any prior agreements between you and Google in relation to the SDK.
+2026-11-30T15:10:29.2097538Z 
+2026-11-30T15:10:29.2098874Z 14.2 You agree that if Google does not exercise or enforce any legal right or remedy which is contained in the License Agreement (or which Google has the benefit of under any applicable law), this will not be taken to be a formal waiver of Google's rights and that those rights or remedies will still be available to Google.
+2026-11-30T15:10:29.2100175Z 
+2026-11-30T15:10:29.2102231Z 14.3 If any court of law, having the jurisdiction to decide on this matter, rules that any provision of the License Agreement is invalid, then that provision will be removed from the License Agreement without affecting the rest of the License Agreement. The remaining provisions of the License Agreement will continue to be valid and enforceable.
+2026-11-30T15:10:29.2103837Z 
+2026-11-30T15:10:29.2106157Z 14.4 You acknowledge and agree that each member of the group of companies of which Google is the parent shall be third party beneficiaries to the License Agreement and that such other companies shall be entitled to directly enforce, and rely upon, any provision of the License Agreement that confers a benefit on (or rights in favor of) them. Other than this, no other person or company shall be third party beneficiaries to the License Agreement.
+2026-11-30T15:10:29.2108218Z 
+2026-11-30T15:10:29.2109864Z 14.5 EXPORT RESTRICTIONS. THE SDK IS SUBJECT TO UNITED STATES EXPORT LAWS AND REGULATIONS. YOU MUST COMPLY WITH ALL DOMESTIC AND INTERNATIONAL EXPORT LAWS AND REGULATIONS THAT APPLY TO THE SDK. THESE LAWS INCLUDE RESTRICTIONS ON DESTINATIONS, END USERS AND END USE.
+2026-11-30T15:10:29.2110942Z 
+2026-11-30T15:10:29.2112857Z 14.6 The rights granted in the License Agreement may not be assigned or transferred by either you or Google without the prior written approval of the other party. Neither you nor Google shall be permitted to delegate their responsibilities or obligations under the License Agreement without the prior written approval of the other party.
+2026-11-30T15:10:29.2114491Z 
+2026-11-30T15:10:29.2117560Z 14.7 The License Agreement, and your relationship with Google under the License Agreement, shall be governed by the laws of the State of California without regard to its conflict of laws provisions. You and Google agree to submit to the exclusive jurisdiction of the courts located within the county of Santa Clara, California to resolve any legal matter arising from the License Agreement. Notwithstanding this, you agree that Google shall still be allowed to apply for injunctive remedies (or an equivalent type of urgent legal relief) in any jurisdiction.
+2026-11-30T15:10:29.2120210Z ---------------------------------------
+2026-11-30T15:10:29.2120842Z Accept? (y/N): 
+2026-11-30T15:10:29.2121322Z 7/7: License mips-android-sysimage-license:
+2026-11-30T15:10:29.2122113Z ---------------------------------------
+2026-11-30T15:10:29.2125070Z MIPS Technologies, Inc. (“MIPS”) Internal Evaluation License Agreement for MIPS Android™ System Images for Android Software Development Kit (SDK): This Internal Evaluation License Agreement (this "Agreement") is entered into by and between MIPS and you (as an individual developer or a legal entity -- identified below as “Recipient”). MIPS shall make the Evaluation Software available to Recipient as described in accordance with the terms and conditions set forth below.
+2026-11-30T15:10:29.2126975Z 
+2026-11-30T15:10:29.2130114Z By clicking on the “Accept” button, downloading, installing, or otherwise using the Evaluation Materials (defined below), you agree to be bound by the terms of this Agreement effective as of the date you click “Accept” (the “Effective Date”), and if doing so on behalf of an entity, you represent that you are authorized to bind the entity to the terms and conditions of this Agreement. If you do not agree to be bound by the terms and conditions of this Agreement, do not download, install, or use the Evaluation Materials.
+2026-11-30T15:10:29.2132140Z 
+2026-11-30T15:10:29.2132504Z 1. DEFINITIONS. These terms shall have the following meanings:
+2026-11-30T15:10:29.2132855Z 
+2026-11-30T15:10:29.2133717Z 1.1 “MIPS” shall mean MIPS Technologies, Inc., a Delaware corporation having a principal place of business at: 955 East Arques Ave., Sunnyvale, CA 94085
+2026-11-30T15:10:29.2134605Z 
+2026-11-30T15:10:29.2135349Z 1.2 “Evaluation Software” shall mean MIPS Android™ emulator system images for Android Software Development Kit (SDK), as made available to Recipient.
+2026-11-30T15:10:29.2135935Z 
+2026-11-30T15:10:29.2137254Z 1.3 “Evaluation Materials" means, collectively, the Evaluation Software (in source and/or object code form) and documentation (including, without limitation, any design documents, specifications, reference manuals, and other related materials) related to the Evaluation Software as made available to Recipient.
+2026-11-30T15:10:29.2138445Z 
+2026-11-30T15:10:29.2143169Z 1.4 “Open Source Software” means any software that requires (as a condition of use, modification and/or distribution of such software) that such software or other software incorporated into, derived from or distributed with such software (a) be disclosed or distributed in source code form; or (b) be licensed by the user to third parties for the purpose of making and/or distributing derivative works; or (c) be redistributable at no charge. Open Source Software includes, without limitation, software licensed or distributed under any of the following licenses or distribution models, or licenses or distribution models substantially similar to any of the following: (a) GNU’s General Public License (GPL) or Lesser/Library GPL (LGPL), (b) the Artistic License (e.g., PERL), (c) the Mozilla Public License, (d) the Netscape Public License, (e) the Sun Community Source License (SCSL), (f) the Sun Industry Source License (SISL), (g) the Apache Software license and (h) the Common Public License (CPL).
+2026-11-30T15:10:29.2146347Z 
+2026-11-30T15:10:29.2148096Z 1.5 “Pre-Release Materials” means “alpha” or “beta” designated pre-release features, which may not be fully functional, which MIPS may substantially modify in producing any production version of the Evaluation Materials, and/or which is still under development by MIPS and/or MIPS’ suppliers.
+2026-11-30T15:10:29.2149251Z 
+2026-11-30T15:10:29.2152102Z 2. PURPOSE. MIPS desires to make the Evaluation Materials available to Recipient solely for Recipient's internal evaluation of the Evaluation Software to evaluate the desirability of cooperating with MIPS in developing products that are compatible with the Evaluation Software and/or to advise MIPS as to possible modifications to the Evaluation Software. Recipient may not disclose, distribute, modify (except to facilitate the above-mentioned internal evaluation), or make commercial use of the Evaluation Materials or any modifications of the Evaluation Materials.
+2026-11-30T15:10:29.2154501Z 
+2026-11-30T15:10:29.2156245Z THE EVALUATION MATERIALS ARE PROVIDED FOR EVALUATION PURPOSES ONLY AND MAY NOT BE MODIFIED (EXCEPT TO FACILITATE THE INTERNAL EVALUATION) OR DISTRIBUTED BY RECIPIENT OR INCORPORATED INTO RECIPIENT’S PRODUCTS OR SOFTWARE. PLEASE CONTACT A MIPS SALES REPRESENTATIVE TO LEARN ABOUT THE AVAILABILITY AND COST OF A COMMERCIAL VERSION OF THE EVALUATION SOFTWARE.
+2026-11-30T15:10:29.2157524Z 
+2026-11-30T15:10:29.2158907Z 3. TITLE. Title to the Evaluation Materials remains with MIPS or its suppliers. Recipient shall not mortgage, pledge or encumber the Evaluation Materials in any way. Recipient shall return all Evaluation Materials, keeping no copies, upon termination or expiration of this Agreement.
+2026-11-30T15:10:29.2159858Z 
+2026-11-30T15:10:29.2165140Z 4. LICENSE. MIPS grants Recipient a royalty-free, personal, nontransferable, nonexclusive license under its copyrights to use the Evaluation Software only for the purposes described in paragraph 2 above and only for a period beginning on the Effective Date and extending to the first anniversary of the Effective Date (the “Evaluation Period”). Unless otherwise communicated in writing by MIPS to Recipient, to the extent the Evaluation Software is provided in more than one delivery or release (each, a “Release”) the license grant in this Section 4 and the Evaluation Period shall apply to each Release, in which case the Evaluation Period shall begin on the date that the Release is made generally available and continue to the first anniversary of such date. Recipient may not make modifications to the Evaluation Software. Recipient shall not disassemble, reverse-engineer, or decompile any software that is not provided to Recipient in source code form.
+2026-11-30T15:10:29.2168477Z 
+2026-11-30T15:10:29.2168489Z 
+2026-11-30T15:10:29.2170052Z EXCEPT AS PROVIDED HEREIN, NO OTHER LICENSE, EXPRESS OR IMPLIED, BY ESTOPPEL OR OTHERWISE, TO ANY OTHER MIPS INTELLECTUAL PROPERTY RIGHTS IS GRANTED TO THE RECIPIENT. OTHER THAN AS EXPLICITLY SET FORTH IN PARAGRAPH 2 ABOVE, NO RIGHT TO COPY, TO REPRODUCE, TO MODIFY, OR TO CREATE DERIVATIVE WORKS OF, THE EVALUATION MATERIALS IS GRANTED HEREIN.
+2026-11-30T15:10:29.2171176Z 
+2026-11-30T15:10:29.2172377Z 5. NO OBLIGATION. Recipient shall have no duty to purchase or license any product from MIPS. MIPS and its suppliers shall have no obligation to provide support for, or develop a non-evaluation version of, the Evaluation Software or to license any version of it.
+2026-11-30T15:10:29.2173246Z 
+2026-11-30T15:10:29.2177894Z 6. MODIFICATIONS. This Agreement does not obligate Recipient to provide MIPS with comments or suggestions regarding Evaluation Materials. However, should Recipient provide MIPS with comments or suggestions for the modification, correction, improvement or enhancement of (a) the Evaluation Materials or (b) MIPS products or processes which may embody the Evaluation Materials, then Recipient agrees to grant and hereby grants to MIPS a non-exclusive, irrevocable, worldwide, fully paid-up, royalty-free license, with the right to sublicense MIPS’ licensees and customers, under Recipient’s Intellectual property rights, to use and disclose such comments and suggestions in any manner MIPS chooses and to display, perform, copy, make, have made, use, sell, offer to sell, import, and otherwise dispose of MIPS’ and its sublicensee’s products embodying such comments and suggestions in any manner and via any media MIPS chooses, without reference to the source.
+2026-11-30T15:10:29.2180572Z 
+2026-11-30T15:10:29.2182726Z 7. WARRANTY DISCLAIMER. MIPS AND ITS SUPPLIERS MAKE NO WARRANTIES WITH RESPECT TO EVALUATION MATERIALS, EITHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE, OR ANY IMPLIED WARRANTY OF NONINFRINGEMENT WITH RESPECT TO THIRD PARTY INTELLECTUAL PROPERTY. RECIPIENT ACKNOWLEDGES AND AGREES THAT THE EVALUATION MATERIALS ARE PROVIDED “AS IS,” WITHOUT WARRANTY OF ANY KIND.
+2026-11-30T15:10:29.2184375Z 
+2026-11-30T15:10:29.2186257Z 8. LIMITATION OF LIABILITY. MIPS AND ITS SUPPLIERS SHALL NOT BE LIABLE FOR ANY PROPERTY DAMAGE, PERSONAL INJURY, LOSS OF PROFITS, INTERRUPTION OF BUSINESS OR FOR ANY DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL OR INCIDENTAL DAMAGES, HOWEVER CAUSED OR ALLEGED, WHETHER FOR BREACH OF WARRANTY, CONTRACT, STRICT LIABILITY OR OTHERWISE, INCLUDING WITHOUT LIMITATION, UNDER TORT OR OTHER LEGAL THEORY. MIPS AND ITS SUPPLIERS DISCLAIM ANY AND ALL LIABILITY, INCLUDING LIABILITY FOR INFRINGEMENT OF ANY INTELLECTUAL PROPERTY RIGHTS OF ANY KIND RELATING TO THE EVALUATION MATERIALS.
+2026-11-30T15:10:29.2188388Z 
+2026-11-30T15:10:29.2189226Z 9. EXPIRATION. MIPS may terminate this Agreement immediately after a breach by Recipient or otherwise at MIPS’ reasonable discretion and upon five (5) business days’ notice to Recipient.
+2026-11-30T15:10:29.2189764Z 
+2026-11-30T15:10:29.2189884Z 10. GENERAL.
+2026-11-30T15:10:29.2190060Z 
+2026-11-30T15:10:29.2193410Z 10.1 Controlling Law. This Agreement shall be governed by California law excluding its choice of law rules. With the exception of MIPS’ rights to enforce its intellectual property rights and any confidentiality obligations under this Agreement or any licenses distributed with the Evaluation Materials, all disputes and any claims arising under or relating to this Agreement shall be subject to the exclusive jurisdiction and venue of the state and federal courts located in Santa Clara County, California. Each party hereby agrees to jurisdiction and venue in the courts set forth in the preceding sentence. The parties agree that the United Nations Convention on Contracts for the International Sale of Goods is specifically excluded from application to this Agreement. The parties consent to the personal jurisdiction of the above courts.
+2026-11-30T15:10:29.2195806Z 
+2026-11-30T15:10:29.2197448Z 10.2 Remedies. Recipient acknowledges and agrees that any breach of confidentiality obligations under this Agreement or any licenses distributed with the Evaluation Materials, as well as any disclosure, commercialization, or public use of the Evaluation Materials, would cause irreparable injury to MIPS, and therefore Recipient agrees to consent to, and hereby consents to, the grant of an injunction by any court of competent jurisdiction in the event of an actual or threatened breach.
+2026-11-30T15:10:29.2198738Z 
+2026-11-30T15:10:29.2200877Z 10.3 Assignment. Recipient may not delegate, assign or transfer this Agreement, the license granted or any of Recipient’s rights, obligations, or duties hereunder, expressly, by implication, by operation of law, by way of merger (regardless of whether Recipient is the surviving entity) or acquisition, or otherwise and any attempt to do so, without MIPS’ express prior written consent, shall be ineffective, null and void. MIPS may freely assign this Agreement, and its rights and obligations hereunder, in its sole discretion.
+2026-11-30T15:10:29.2202444Z 
+2026-11-30T15:10:29.2204032Z 10.4 Entire Agreement. This Agreement constitutes the entire agreement between Recipient and MIPS and supersedes in their entirety any and all oral or written agreements previously existing between Recipient and MIPS with respect to the subject matter hereof. This Agreement may only be amended or supplemented by a writing that refers explicitly to this Agreement and that is signed or otherwise accepted by duly authorized representatives of Recipient and MIPS.
+2026-11-30T15:10:29.2205361Z 
+2026-11-30T15:10:29.2206914Z 10.5 Severability. In the event that any provision of this Agreement is finally adjudicated to be unenforceable or invalid under any applicable law, such unenforceability or invalidity shall not render this Agreement unenforceable or invalid as a whole, and, in such event, such unenforceable or invalid provision shall be interpreted so as to best accomplish the objectives of such provision within the limits of applicable law or applicable court decisions.
+2026-11-30T15:10:29.2208360Z 
+2026-11-30T15:10:29.2213126Z 10.6 Export Regulations / Export Control. Recipient shall not export, either directly or indirectly, any product, service or technical data or system incorporating the Evaluation Materials without first obtaining any required license or other necessary approval from the U.S. Department of Commerce or any other governing agency or department of the United States Government. In the event any product is exported from the United States or re-exported from a foreign destination by Recipient, Recipient shall ensure that the distribution and export/re-export or import of the product is in compliance with all applicable laws, regulations, orders, or other restrictions of the U.S. Export Administration Regulations and the appropriate foreign government. Recipient agrees that neither it nor any of its subsidiaries will export/re-export any technical data, process, product, or service, directly or indirectly, to any country for which the United States government or any agency thereof or the foreign government from where it is shipping requires an export license, or other governmental approval, without first obtaining such license or approval. Recipient also agrees to implement measures to ensure that foreign national employees are authorized to receive any information controlled by U.S. export control laws. An export is "deemed" to take place when information is released to a foreign national wherever located.
+2026-11-30T15:10:29.2216984Z 
+2026-11-30T15:10:29.2220672Z 10.7 Special Terms for Pre-Release Materials. If so indicated in the description of the Evaluation Software, the Evaluation Software may contain Pre-Release Materials. Recipient hereby understands, acknowledges and agrees that: (i) Pre-Release Materials may not be fully tested and may contain bugs or errors; (ii) Pre-Release materials are not suitable for commercial release in their current state; (iii) regulatory approvals for Pre-Release Materials (such as UL or FCC) have not been obtained, and Pre-Release Materials may therefore not be certified for use in certain countries or environments or may not be suitable for certain applications and (iv) MIPS can provide no assurance that it will ever produce or make generally available a production version of the Pre-Release Materials . MIPS is not under any obligation to develop and/or release or offer for sale or license a final product based upon the Pre-Release Materials and may unilaterally elect to abandon the Pre-Release Materials or any such development platform at any time and without any obligation or liability whatsoever to Recipient or any other person.
+2026-11-30T15:10:29.2223782Z 
+2026-11-30T15:10:29.2224500Z ANY PRE-RELEASE MATERIALS ARE NON-QUALIFIED AND, AS SUCH, ARE PROVIDED “AS IS” AND “AS AVAILABLE”, POSSIBLY WITH FAULTS, AND WITHOUT REPRESENTATION OR WARRANTY OF ANY KIND.
+2026-11-30T15:10:29.2225226Z 
+2026-11-30T15:10:29.2227343Z 10.8 Open Source Software. In the event Open Source software is included with Evaluation Software, such Open Source software is licensed pursuant to the applicable Open Source software license agreement identified in the Open Source software comments in the applicable source code file(s) and/or file header as indicated in the Evaluation Software. Additional detail may be available (where applicable) in the accompanying on-line documentation. With respect to the Open Source software, nothing in this Agreement limits any rights under, or grants rights that supersede, the terms of any applicable Open Source software license agreement.
+2026-11-30T15:10:29.2229253Z ---------------------------------------
+2026-11-30T15:10:29.2229937Z Accept? (y/N): All SDK package licenses accepted
+2026-11-30T15:10:29.2230166Z 
+2026-11-30T15:10:29.2230440Z [command]/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager tools
+2026-11-30T15:10:29.7869417Z Loading package information...                                                  
+2026-11-30T15:10:29.8593668Z Loading local repository...                                                     
+2026-11-30T15:10:29.8595554Z [                                       ] 3% Loading local repository...        
+2026-11-30T15:10:29.8628425Z [                                       ] 3% Fetch remote repository...         
+2026-11-30T15:10:30.0696087Z [=                                      ] 3% Fetch remote repository...         
+2026-11-30T15:10:30.1055033Z [=                                      ] 4% Fetch remote repository...         
+2026-11-30T15:10:30.1256762Z [=                                      ] 5% Fetch remote repository...         
+2026-11-30T15:10:30.1583695Z [==                                     ] 5% Fetch remote repository...         
+2026-11-30T15:10:30.1873305Z [==                                     ] 6% Fetch remote repository...         
+2026-11-30T15:10:30.2442077Z [==                                     ] 7% Fetch remote repository...         
+2026-11-30T15:10:30.2462833Z [==                                     ] 7% Computing updates...               
+2026-11-30T15:10:30.2533718Z [===                                    ] 8% Computing updates...               
+2026-11-30T15:10:30.2549725Z [===                                    ] 10% Computing updates...              
+2026-11-30T15:10:30.2550466Z                                                                                 
+2026-11-30T15:10:30.2551061Z [===                                    ] 10% Computing updates...              
+2026-11-30T15:10:30.2551941Z Warning: Failed to find package 'tools'
+2026-11-30T15:10:30.2784334Z /home/runner/work/_actions/android-actions/setup-android/v3/dist/index.js:1823
+2026-11-30T15:10:30.2785110Z                 error = new Error(`The process '${this.toolPath}' failed with exit code ${this.processExitCode}`);
+2026-11-30T15:10:30.2785740Z                         ^
+2026-11-30T15:10:30.2785983Z 
+2026-11-30T15:10:30.2786501Z Error: The process '/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager' failed with exit code 1
+2026-11-30T15:10:30.2787230Z     at ExecState._setResult (/home/runner/work/_actions/android-actions/setup-android/v3/dist/index.js:1823:25)
+2026-11-30T15:10:30.2787952Z     at ExecState.CheckComplete (/home/runner/work/_actions/android-actions/setup-android/v3/dist/index.js:1806:18)
+2026-11-30T15:10:30.2788683Z     at ChildProcess.<anonymous> (/home/runner/work/_actions/android-actions/setup-android/v3/dist/index.js:1700:27)
+2026-11-30T15:10:30.2789252Z     at ChildProcess.emit (node:events:514:28)
+2026-11-30T15:10:30.2789691Z     at maybeClose (node:internal/child_process:1172:16)
+2026-11-30T15:10:30.2790288Z     at ChildProcess._handle.onexit (node:internal/child_process:335:5)
+2026-11-30T15:10:30.2790637Z 
+2026-11-30T15:10:30.2790826Z Node.js v24.22.1
+2026-11-30T15:10:30.2974241Z Post job cleanup.
+2026-11-30T15:10:30.3968425Z (node:2423) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T15:10:30.3969478Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T15:10:30.4140641Z Post job cleanup.
+2026-11-30T15:10:30.4833127Z [command]/usr/bin/git version
+2026-11-30T15:10:30.4868425Z git version 2.56.1
+2026-11-30T15:10:30.4903134Z Temporarily overriding HOME='/home/runner/work/_temp/a83eb5bd-4a6c-462a-b9f5-55f2005a62ff' before making global git config changes
+2026-11-30T15:10:30.4913827Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T15:10:30.4942996Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Ray-D-Notes/Ray-D-Notes
+2026-11-30T15:10:30.4953113Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T15:10:30.4989633Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T15:10:30.5258379Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T15:10:30.5281253Z http.https://github.com/.extraheader
+2026-11-30T15:10:30.5297867Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T15:10:30.5348380Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T15:10:30.5652706Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T15:10:30.5670801Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T15:10:30.6037868Z Cleaning up orphan processes
+2026-11-30T15:10:30.6278549Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/setup-node@v4, android-actions/setup-android@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
