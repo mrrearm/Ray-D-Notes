@@ -1,11 +1,15 @@
-<div align="center">
+# Ray D Notes
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+App per note, liste, disegni a mano libera, dettatura vocale, promemoria e note protette da PIN in tema nero con accenti ciano e pesca.
 
-  <h1>Built with AI Studio</h2>
+## Generare l'APK Android con GitHub Actions
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Il progetto include la configurazione **Capacitor** (`capacitor.config.json`), l'icona vettoriale dedicata (`public/app-icon.svg`) e il workflow automatico **GitHub Actions** (`.github/workflows/build-apk.yml`).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+### Come ottenere l'APK
 
-</div>
+1. Esporta o carica questo repository su **GitHub** (branch `main` o `master`).
+2. Apri la scheda **Actions** del repository su GitHub: il workflow **Build Android APK** genera automaticamente le icone Android e compila l'APK ad ogni push (puoi anche avviarlo manualmente con **Run workflow**).
+3. Al termine della build, scarica **`ray-d-notes-android-apk`** dalla sezione **Artifacts** (contiene `ray-d-notes-debug.apk`, pronto da installare su Android).
+
+> Suggerimento: creando un tag di versione (es. `v1.0.0`), GitHub pubblicherà automaticamente una **Release** con `ray-d-notes-debug.apk` allegato.

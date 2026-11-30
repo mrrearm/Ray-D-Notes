@@ -1,0 +1,6 @@
+{
+  "name": "Notea",
+  "description": "App per note, liste, disegni, promemoria e idee in stile Google Keep con tema nero, ciano e pesca.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
