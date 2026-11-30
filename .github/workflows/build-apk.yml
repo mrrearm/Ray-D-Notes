@@ -43,7 +43,7 @@ jobs:
           fi
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build web assets
         run: npm run build
@@ -61,8 +61,9 @@ jobs:
           mkdir -p assets
           rsvg-convert -w 1024 -h 1024 public/app-icon.svg -o assets/icon-only.png
           cp assets/icon-only.png assets/icon-foreground.png
-          cp assets/icon-only.png assets/splash-dark.png
-          cp assets/icon-only.png assets/splash.png
+          printf '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"><rect width="1024" height="1024" fill="#000000"/></svg>' | rsvg-convert -w 1024 -h 1024 -o assets/icon-background.png
+          rsvg-convert -w 2732 -h 2732 public/app-icon.svg -o assets/splash-dark.png
+          cp assets/splash-dark.png assets/splash.png
           npx --yes @capacitor/assets generate --android \
             --iconBackgroundColor '#000000' \
             --iconBackgroundColorDark '#000000' \
