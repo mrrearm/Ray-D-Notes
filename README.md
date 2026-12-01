@@ -16,10 +16,11 @@ Il progetto include la configurazione **Capacitor** (`capacitor.config.json`), l
 
 ## Pubblicare la versione Web su GitHub Pages
 
-Il workflow **Deploy Web App (GitHub Pages)** (`.github/workflows/deploy-web.yml`) compila e pubblica automaticamente la versione web ad ogni push su `main`/`master` (o tramite **Run workflow**).
+Il workflow **Deploy Web App (GitHub Pages)** (`.github/workflows/deploy-web.yml`) compila automaticamente la versione web ad ogni push su `main`/`master` e la pubblica sul branch `gh-pages` (oltre a renderla scaricabile negli Artifacts come `ray-d-notes-web-dist`).
 
 ### Prima attivazione su GitHub
 
-1. Apri **Settings → Pages** nel repository su GitHub.
-2. In **Build and deployment → Source**, seleziona **GitHub Actions**.
-3. Al termine dell'esecuzione del workflow, la versione web sarà disponibile all'indirizzo indicato nel job **Deploy to GitHub Pages** (e come pacchetto statico scaricabile `ray-d-notes-web-dist` negli Artifacts).
+1. Assicurati che il repository sia **Pubblico** (su GitHub Free, GitHub Pages richiede un repository pubblico).
+2. Apri **Settings → Pages** nel repository su GitHub.
+3. In **Build and deployment → Source**, seleziona **Deploy from a branch**, scegli il branch **`gh-pages`** (cartella **`/ (root)`**) e clicca **Save**.
+4. Dopo qualche secondo il sito sarà online su `https://<tuo-utente>.github.io/<nome-repo>/`.
