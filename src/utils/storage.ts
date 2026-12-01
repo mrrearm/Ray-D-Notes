@@ -221,9 +221,10 @@ export function parseAndSanitizeBackup(rawText: string): {
               )
               .map((a: Record<string, unknown>) => ({
                 id: typeof a.id === 'string' && a.id ? a.id : generateId('att'),
-                type: a.type === 'drawing' ? 'drawing' : 'image',
+                type: a.type === 'drawing' ? 'drawing' : a.type === 'audio' ? 'audio' : 'image',
                 dataUrl: String(a.dataUrl),
                 name: typeof a.name === 'string' ? a.name : undefined,
+                duration: typeof a.duration === 'number' ? a.duration : undefined,
               }))
           : [];
 
@@ -420,23 +421,45 @@ export async function exportAllAsJson(
 }
 
 export async function exportAttachmentImage(attachment: NoteAttachment): Promise<ExportOutcome> {
-  const match = attachment.dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.*)$/);
+  const match = attachment.dataUrl.match(
+    /^data:((?:image|audio)\/[a-zA-Z0-9.+-]+)(?:;[^;,]+)*;base64,(.*)$/
+  );
   if (!match) return 'error';
   const mimeType = match[1];
   const base64Data = match[2];
-  const ext = mimeType.includes('png') ? 'png' : 'jpg';
+  const ext = mimeType.includes('png')
+    ? 'png'
+    : mimeType.includes('webp')
+      ? 'webp'
+      : mimeType.includes('gif')
+        ? 'gif'
+        : mimeType.includes('svg')
+          ? 'svg'
+          : mimeType.includes('mp4')
+            ? 'm4a'
+            : mimeType.includes('ogg')
+              ? 'ogg'
+              : mimeType.includes('mpeg')
+                ? 'mp3'
+                : mimeType.includes('wav')
+                  ? 'wav'
+                  : mimeType.includes('webm')
+                    ? 'webm'
+                    : 'jpg';
   const baseName = attachment.name
     ? attachment.name.replace(/\.[^.]+$/, '')
     : attachment.type === 'drawing'
       ? `disegno-${Date.now()}`
-      : `immagine-${Date.now()}`;
+      : attachment.type === 'audio'
+        ? `nota-vocale-${Date.now()}`
+        : `immagine-${Date.now()}`;
 
   return exportFileCrossPlatform({
     fileName: `${baseName}.${ext}`,
     data: base64Data,
     mimeType,
     isBase64: true,
-    shareTitle: 'Salva immagine allegata',
+    shareTitle: attachment.type === 'audio' ? 'Salva registrazione vocale' : 'Salva immagine allegata',
   });
 }
 
@@ -493,37 +516,214 @@ export function formatRelativeDate(timestamp: number): string {
   });
 }
 
-export function compressImageFile(file: File, maxDimension = 1200): Promise<string> {
+function detectImageMimeType(bytes: Uint8Array, fallbackType: string): string {
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return 'image/jpeg';
+  }
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47
+  ) {
+    return 'image/png';
+  }
+  if (
+    bytes.length >= 6 &&
+    bytes[0] === 0x47 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x38
+  ) {
+    return 'image/gif';
+  }
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    return 'image/webp';
+  }
+  if (bytes.length >= 5) {
+    const header = new TextDecoder().decode(bytes.slice(0, 64)).trimStart().toLowerCase();
+    if (header.startsWith('<svg') || (header.startsWith('<?xml') && header.includes('<svg'))) {
+      return 'image/svg+xml';
+    }
+  }
+  if (fallbackType && fallbackType.startsWith('image/')) {
+    return fallbackType;
+  }
+  return 'image/jpeg';
+}
+
+function readFileAsArrayBuffer(file: File): Promise<ArrayBuffer> {
+  if (typeof file.arrayBuffer === 'function') {
+    return file.arrayBuffer();
+  }
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('Errore lettura file'));
     reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('Immagine non valida'));
-      img.onload = () => {
-        let { width, height } = img;
-        if (width > maxDimension || height > maxDimension) {
-          if (width > height) {
-            height = Math.round((height * maxDimension) / width);
-            width = maxDimension;
-          } else {
-            width = Math.round((width * maxDimension) / height);
-            height = maxDimension;
-          }
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          resolve(String(reader.result));
-          return;
-        }
-        ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL('image/jpeg', 0.82));
-      };
-      img.src = String(reader.result);
+      if (reader.result instanceof ArrayBuffer) {
+        resolve(reader.result);
+      } else {
+        reject(new Error('Contenuto file non valido'));
+      }
     };
-    reader.readAsDataURL(file);
+    reader.readAsArrayBuffer(file);
   });
+}
+
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Errore conversione immagine'));
+    reader.onload = () => {
+      const result = typeof reader.result === 'string' ? reader.result : '';
+      if (result.startsWith('data:image/') && result.length > 32) {
+        resolve(result);
+      } else {
+        reject(new Error('Formato immagine non valido'));
+      }
+    };
+    reader.readAsDataURL(blob);
+  });
+}
+
+function renderSourceToDataUrl(
+  source: CanvasImageSource,
+  srcWidth: number,
+  srcHeight: number,
+  mimeType: string,
+  maxDimension: number
+): string | null {
+  if (!srcWidth || !srcHeight || srcWidth <= 0 || srcHeight <= 0) {
+    return null;
+  }
+  let width = srcWidth;
+  let height = srcHeight;
+  if (width > maxDimension || height > maxDimension) {
+    if (width > height) {
+      height = Math.max(1, Math.round((height * maxDimension) / width));
+      width = maxDimension;
+    } else {
+      width = Math.max(1, Math.round((width * maxDimension) / height));
+      height = maxDimension;
+    }
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const preserveAlpha =
+    mimeType === 'image/png' || mimeType === 'image/webp' || mimeType === 'image/svg+xml';
+
+  if (!preserveAlpha) {
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, width, height);
+  }
+  ctx.drawImage(source, 0, 0, width, height);
+
+  const outputMime = preserveAlpha ? 'image/webp' : 'image/jpeg';
+  let dataUrl = canvas.toDataURL(outputMime, 0.82);
+
+  // Fallback to PNG if browser does not support WebP encoding
+  if (preserveAlpha && !dataUrl.startsWith('data:image/webp')) {
+    dataUrl = canvas.toDataURL('image/png');
+  }
+
+  if (dataUrl.startsWith('data:image/') && dataUrl.includes(';base64,') && dataUrl.length > 64) {
+    return dataUrl;
+  }
+  return null;
+}
+
+function decodeViaImageElement(blob: Blob, mimeType: string, maxDimension: number): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        const encoded = renderSourceToDataUrl(img, w, h, mimeType, maxDimension);
+        if (encoded) {
+          resolve(encoded);
+        } else {
+          reject(new Error('Dimensioni immagine non valide'));
+        }
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('Immagine non leggibile'));
+    };
+    img.src = objectUrl;
+  });
+}
+
+export async function compressImageFile(file: File, maxDimension = 1200): Promise<string> {
+  // Immediately snapshot bytes out of the native File handle (prevents Android WebView URI invalidation)
+  const buffer = await readFileAsArrayBuffer(file);
+  if (!buffer || buffer.byteLength === 0) {
+    throw new Error('File immagine vuoto');
+  }
+
+  const bytes = new Uint8Array(buffer);
+  const mimeType = detectImageMimeType(bytes, file.type);
+  const typedBlob = new Blob([buffer], { type: mimeType });
+
+  // Preserve small SVGs and animated GIFs directly when reasonable in size
+  if (
+    (mimeType === 'image/svg+xml' || mimeType === 'image/gif') &&
+    buffer.byteLength <= 3 * 1024 * 1024
+  ) {
+    return blobToDataUrl(typedBlob);
+  }
+
+  // Tier 1: Hardware-friendly createImageBitmap (handles huge Android camera photos reliably)
+  if (typeof createImageBitmap === 'function') {
+    let bitmap: ImageBitmap | null = null;
+    try {
+      bitmap = await createImageBitmap(typedBlob);
+      const encoded = renderSourceToDataUrl(
+        bitmap,
+        bitmap.width,
+        bitmap.height,
+        mimeType,
+        maxDimension
+      );
+      if (encoded) return encoded;
+    } catch {
+      // Fall through to Tier 2
+    } finally {
+      bitmap?.close();
+    }
+  }
+
+  // Tier 2: ObjectURL + HTMLImageElement -> Canvas
+  try {
+    return await decodeViaImageElement(typedBlob, mimeType, maxDimension);
+  } catch {
+    // Fall through to Tier 3
+  }
+
+  // Tier 3: Raw typed DataURL fallback (up to 4MB)
+  if (buffer.byteLength <= 4 * 1024 * 1024) {
+    return blobToDataUrl(typedBlob);
+  }
+
+  throw new Error('Impossibile elaborare l’immagine selezionata');
 }

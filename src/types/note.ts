@@ -16,9 +16,10 @@ export interface ChecklistItem {
 
 export interface NoteAttachment {
   id: string;
-  type: 'image' | 'drawing';
+  type: 'image' | 'drawing' | 'audio';
   dataUrl: string;
   name?: string;
+  duration?: number;
 }
 
 export interface Note {

@@ -18,7 +18,8 @@ import {
 import { NOTE_COLORS, NOTE_COLOR_LIST } from '../constants/theme';
 import { ChecklistItem, NoteAttachment, NoteColorKey } from '../types/note';
 import { compressImageFile, formatReminder, generateId } from '../utils/storage';
-import { VoiceRecorderButton } from './VoiceRecorderButton';
+import { AudioAttachmentPlayer } from './AudioAttachmentPlayer';
+import { RecordedAudioPayload, VoiceRecorderButton } from './VoiceRecorderButton';
 
 interface NoteComposerProps {
   labels: string[];
@@ -37,6 +38,7 @@ interface NoteComposerProps {
     locked: boolean;
   }) => void;
   onOpenDrawing: (callback: (dataUrl: string) => void) => void;
+  onShowToast: (msg: string) => void;
 }
 
 export const NoteComposer: React.FC<NoteComposerProps> = ({
@@ -45,6 +47,7 @@ export const NoteComposer: React.FC<NoteComposerProps> = ({
   forceExpandSignal,
   onCreateNote,
   onOpenDrawing,
+  onShowToast,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const [title, setTitle] = useState('');
@@ -59,6 +62,8 @@ export const NoteComposer: React.FC<NoteComposerProps> = ({
   );
   const [reminder, setReminder] = useState<string | undefined>(undefined);
   const [attachments, setAttachments] = useState<NoteAttachment[]>([]);
+  const [uploadingImages, setUploadingImages] = useState(false);
+  const [recordingAudio, setRecordingAudio] = useState(false);
   const [locked, setLocked] = useState(false);
 
   const [activePopover, setActivePopover] = useState<'color' | 'labels' | 'reminder' | null>(null);
@@ -134,6 +139,7 @@ export const NoteComposer: React.FC<NoteComposerProps> = ({
   useEffect(() => {
     if (!expanded) return;
     const handleOutsideClick = (e: MouseEvent) => {
+      if (uploadingImages || recordingAudio) return;
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         const modalOpen = document.querySelector('[data-modal-open="true"]');
         if (modalOpen) return;
@@ -151,21 +157,44 @@ export const NoteComposer: React.FC<NoteComposerProps> = ({
     setNewCheckItem('');
   };
 
-  const handleImageUpload = async (files: FileList | null) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const inputEl = e.currentTarget;
+    const files = inputEl.files;
     if (!files || files.length === 0) return;
+
     const fileArray = Array.from(files);
     setExpanded(true);
-    for (const file of fileArray) {
-      try {
-        const fileName = file.name;
-        const dataUrl = await compressImageFile(file);
-        setAttachments((prev) => [
-          ...prev,
-          { id: generateId('img'), type: 'image', dataUrl, name: fileName },
-        ]);
-      } catch {
-        // Ignore invalid image
+    setUploadingImages(true);
+
+    let addedCount = 0;
+    let failedCount = 0;
+
+    try {
+      for (const file of fileArray) {
+        try {
+          const fileName = file.name || `immagine-${Date.now()}.jpg`;
+          const dataUrl = await compressImageFile(file);
+          setAttachments((prev) => [
+            ...prev,
+            { id: generateId('img'), type: 'image', dataUrl, name: fileName },
+          ]);
+          addedCount++;
+        } catch {
+          failedCount++;
+        }
       }
+      if (failedCount > 0) {
+        onShowToast(
+          addedCount > 0
+            ? `${addedCount} immagini caricate, ${failedCount} non supportate`
+            : 'Impossibile caricare l’immagine selezionata'
+        );
+      } else if (addedCount > 0) {
+        onShowToast(addedCount === 1 ? 'Immagine aggiunta alla nota' : `${addedCount} immagini aggiunte`);
+      }
+    } finally {
+      setUploadingImages(false);
+      inputEl.value = '';
     }
   };
 
@@ -182,8 +211,25 @@ export const NoteComposer: React.FC<NoteComposerProps> = ({
     setActivePopover(null);
   };
 
+  const handleAudioRecorded = (audio: RecordedAudioPayload) => {
+    setExpanded(true);
+    setAttachments((prev) => [
+      ...prev,
+      {
+        id: generateId('aud'),
+        type: 'audio',
+        dataUrl: audio.dataUrl,
+        name: audio.name,
+        duration: audio.duration,
+      },
+    ]);
+    onShowToast('Nota vocale aggiunta');
+  };
+
   const theme = NOTE_COLORS[color];
   const formattedReminder = formatReminder(reminder);
+  const visualAttachments = attachments.filter((a) => a.type !== 'audio');
+  const audioAttachments = attachments.filter((a) => a.type === 'audio');
 
   return (
     <div ref={containerRef} className="w-full max-w-2xl mx-auto mb-6 sm:mb-8">
@@ -193,10 +239,7 @@ export const NoteComposer: React.FC<NoteComposerProps> = ({
         accept="image/*"
         multiple
         className="hidden"
-        onChange={(e) => {
-          handleImageUpload(e.target.files);
-          e.target.value = '';
-        }}
+        onChange={handleImageUpload}
       />
 
       <div
@@ -253,9 +296,9 @@ export const NoteComposer: React.FC<NoteComposerProps> = ({
 
               <VoiceRecorderButton
                 onTranscript={(txt) => {
-                  setExpanded(true);
                   setContent((prev) => (prev ? `${prev} ${txt}` : txt));
                 }}
+                onAudioRecorded={handleAudioRecorded}
               />
 
               <button
@@ -272,17 +315,17 @@ export const NoteComposer: React.FC<NoteComposerProps> = ({
         ) : (
           <div className="p-3.5 sm:p-4 space-y-3">
             {/* Attached images/drawings preview */}
-            {attachments.length > 0 && (
+            {(visualAttachments.length > 0 || uploadingImages) && (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {attachments.map((att) => (
+                {visualAttachments.map((att) => (
                   <div
                     key={att.id}
-                    className="relative group rounded-xl overflow-hidden border border-[#00F0FF]/25 bg-black"
+                    className="relative group rounded-xl overflow-hidden border border-[#00F0FF]/25 bg-[#05080C]"
                   >
                     <img
                       src={att.dataUrl}
                       alt={att.type === 'drawing' ? 'Disegno allegato' : 'Immagine allegata'}
-                      className="w-full h-28 object-cover"
+                      className="w-full h-32 object-cover block bg-[#05080C]"
                     />
                     <button
                       type="button"
@@ -295,6 +338,28 @@ export const NoteComposer: React.FC<NoteComposerProps> = ({
                       <X className="w-4 h-4" />
                     </button>
                   </div>
+                ))}
+                {uploadingImages && (
+                  <div className="h-32 rounded-xl border border-dashed border-[#00F0FF]/45 bg-[#050A0F] flex flex-col items-center justify-center gap-1.5 text-xs text-[#00F0FF]">
+                    <span className="w-5 h-5 rounded-full border-2 border-[#00F0FF] border-t-transparent animate-spin" />
+                    <span>Caricamento…</span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Recorded audio clips */}
+            {audioAttachments.length > 0 && (
+              <div className="space-y-2">
+                {audioAttachments.map((att) => (
+                  <AudioAttachmentPlayer
+                    key={att.id}
+                    attachment={att}
+                    compact
+                    onRemove={() =>
+                      setAttachments((prev) => prev.filter((item) => item.id !== att.id))
+                    }
+                  />
                 ))}
               </div>
             )}
@@ -529,6 +594,8 @@ export const NoteComposer: React.FC<NoteComposerProps> = ({
                       setContent((prev) => (prev ? `${prev} ${txt}` : txt));
                     }
                   }}
+                  onAudioRecorded={handleAudioRecorded}
+                  onRecordingStateChange={setRecordingAudio}
                 />
 
                 <button

@@ -36,8 +36,8 @@ export const DrawingModal: React.FC<DrawingModalProps> = ({ isOpen, onClose, onS
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    canvas.width = 960;
-    canvas.height = 640;
+    canvas.width = 720;
+    canvas.height = 1280;
     ctx.fillStyle = CANVAS_BG;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     historyRef.current = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
@@ -139,18 +139,18 @@ export const DrawingModal: React.FC<DrawingModalProps> = ({ isOpen, onClose, onS
   return (
     <div
       data-modal-open="true"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-0 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-4xl rounded-t-3xl sm:rounded-2xl bg-[#0A0D12] border border-[#00F0FF]/35 overflow-hidden shadow-2xl"
+        className="w-full sm:max-w-xl h-[100dvh] sm:h-[94dvh] sm:rounded-2xl bg-[#0A0D12] sm:border border-[#00F0FF]/35 flex flex-col overflow-hidden shadow-2xl pt-[var(--safe-area-inset-top,env(safe-area-inset-top,0px))] sm:pt-0"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-[#192530]">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 sm:py-3 border-b border-[#192530] shrink-0">
           <div className="flex items-center gap-2.5">
             <PenTool className="w-4 h-4 text-[#00F0FF]" />
             <h2 className="font-display text-sm sm:text-base font-semibold text-[#ECFEFF]">
-              Disegno a mano libera
+              Disegno · <span className="text-[#FF8A4C] font-mono text-xs">9:16</span>
             </h2>
           </div>
 
@@ -184,18 +184,24 @@ export const DrawingModal: React.FC<DrawingModalProps> = ({ isOpen, onClose, onS
           </div>
         </div>
 
-        <div className="p-3 sm:p-4 bg-black">
-          <canvas
-            ref={canvasRef}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerLeave={handlePointerUp}
-            className="w-full aspect-[4/3] sm:aspect-[3/2] max-h-[55dvh] rounded-xl border border-[#1E2E3B] bg-[#050608] touch-none cursor-crosshair block"
-          />
+        {/* Maximized 9:16 drawing sheet stage */}
+        <div className="flex-1 min-h-0 p-2 sm:p-3 bg-black flex items-center justify-center overflow-hidden">
+          <div
+            className="w-full h-full flex items-center justify-center"
+            style={{ containerType: 'size' }}
+          >
+            <canvas
+              ref={canvasRef}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerLeave={handlePointerUp}
+              className="w-[min(100cqw,calc(100cqh*9/16))] h-[min(100cqh,calc(100cqw*16/9))] rounded-xl border border-[#1E2E3B] bg-[#050608] touch-none cursor-crosshair block"
+            />
+          </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 sm:px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] border-t border-[#192530] bg-[#07090D]">
+        <div className="shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3 px-4 sm:px-5 py-3 pb-[max(0.75rem,var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] border-t border-[#192530] bg-[#07090D]">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             {/* Ink colors */}
             <div className="flex items-center gap-2">

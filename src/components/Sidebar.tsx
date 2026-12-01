@@ -71,7 +71,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="flex items-center justify-between px-4 h-14 border-b border-[#161F28] lg:hidden shrink-0">
         <div className="flex items-center gap-2.5">
           <img
-            src="/app-icon.svg"
+            src={`${import.meta.env.BASE_URL}app-icon.svg`}
             alt="Ray D Notes"
             width={26}
             height={26}

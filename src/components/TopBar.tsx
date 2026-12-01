@@ -83,7 +83,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
             <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none">
               <img
-                src="/app-icon.svg"
+                src={`${import.meta.env.BASE_URL}app-icon.svg`}
                 alt="Ray D Notes"
                 width={32}
                 height={32}

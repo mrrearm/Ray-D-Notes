@@ -70,46 +70,8 @@ jobs:
             --splashBackgroundColor '#000000' \
             --splashBackgroundColorDark '#000000'
 
-      - name: Configure Android permissions, FileProvider and dark status bar
-        run: |
-          node -e '
-            const fs = require("fs");
-            const manifestPath = "android/app/src/main/AndroidManifest.xml";
-            if (fs.existsSync(manifestPath)) {
-              let xml = fs.readFileSync(manifestPath, "utf8");
-              if (!xml.includes("android.permission.RECORD_AUDIO")) {
-                xml = xml.replace(
-                  /<uses-permission android:name="android\.permission\.INTERNET"\s*\/>/,
-                  "$&\n    <uses-permission android:name=\"android.permission.RECORD_AUDIO\" />"
-                );
-              }
-              fs.writeFileSync(manifestPath, xml, "utf8");
-            }
-
-            const stylesPath = "android/app/src/main/res/values/styles.xml";
-            if (fs.existsSync(stylesPath)) {
-              let styles = fs.readFileSync(stylesPath, "utf8");
-              if (!styles.includes("android:statusBarColor")) {
-                styles = styles.replace(
-                  /(<style name="AppTheme\.NoActionBar"[^>]*>)/,
-                  "$1\n        <item name=\"android:statusBarColor\">#000000</item>\n        <item name=\"android:navigationBarColor\">#000000</item>\n        <item name=\"android:windowBackground\">#000000</item>\n        <item name=\"android:windowLightStatusBar\">false</item>\n        <item name=\"android:windowLightNavigationBar\">false</item>\n        <item name=\"android:windowOptOutEdgeToEdgeEnforcement\">true</item>"
-                );
-                fs.writeFileSync(stylesPath, styles, "utf8");
-              }
-            }
-
-            const filePathsPath = "android/app/src/main/res/xml/file_paths.xml";
-            if (fs.existsSync(filePathsPath)) {
-              let fp = fs.readFileSync(filePathsPath, "utf8");
-              if (!fp.includes("<cache-path")) {
-                fp = fp.replace(
-                  /<\/paths>/,
-                  "    <cache-path name=\"my_cache_files\" path=\".\" />\n    <external-path name=\"my_external_files\" path=\".\" />\n</paths>"
-                );
-                fs.writeFileSync(filePathsPath, fp, "utf8");
-              }
-            }
-          '
+      - name: Configure Android permissions, native speech plugin, FileProvider and dark status bar
+        run: node scripts/configure-android.mjs
 
       - name: Build Debug APK
         working-directory: android

@@ -31,7 +31,7 @@ import {
   X,
 } from 'lucide-react';
 import { NOTE_COLORS, NOTE_COLOR_LIST } from '../constants/theme';
-import { ChecklistItem, Note, NoteColorKey } from '../types/note';
+import { ChecklistItem, Note, NoteAttachment, NoteColorKey } from '../types/note';
 import {
   compressImageFile,
   exportAttachmentImage,
@@ -40,6 +40,7 @@ import {
   formatReminder,
   generateId,
 } from '../utils/storage';
+import { AudioAttachmentPlayer } from './AudioAttachmentPlayer';
 import { MarkdownView } from './MarkdownView';
 import { VoiceRecorderButton } from './VoiceRecorderButton';
 
@@ -48,6 +49,7 @@ interface NoteEditorModalProps {
   labels: string[];
   onClose: () => void;
   onUpdate: (updated: Note) => void;
+  onAddAttachments: (noteId: string, newAttachments: NoteAttachment[]) => void;
   onAddLabel: (label: string) => void;
   onArchive: (id: string) => void;
   onDuplicate: (id: string) => void;
@@ -63,6 +65,7 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
   labels,
   onClose,
   onUpdate,
+  onAddAttachments,
   onAddLabel,
   onArchive,
   onDuplicate,
@@ -77,21 +80,27 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
   const [newLabelName, setNewLabelName] = useState('');
   const [activePopover, setActivePopover] = useState<'color' | 'labels' | 'reminder' | null>(null);
   const [copied, setCopied] = useState(false);
+  const [uploadingImages, setUploadingImages] = useState(false);
+  const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const scrollBodyRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setPreviewMode(false);
     setActivePopover(null);
     setNewCheckItem('');
     setCopied(false);
+    setLightboxUrl(null);
   }, [note?.id]);
 
   if (!note) return null;
 
   const theme = NOTE_COLORS[note.color] || NOTE_COLORS.obsidian;
   const reminderInfo = formatReminder(note.reminder);
+  const visualAttachments = note.attachments.filter((a) => a.type !== 'audio');
+  const audioAttachments = note.attachments.filter((a) => a.type === 'audio');
 
   const patch = (changes: Partial<Note>) => {
     onUpdate({
@@ -152,20 +161,47 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
     patch({ checklist: next });
   };
 
-  const handleImageUpload = async (files: FileList | null) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const inputEl = e.currentTarget;
+    const files = inputEl.files;
     if (!files || files.length === 0) return;
+
+    const targetNoteId = note.id;
     const fileArray = Array.from(files);
-    const added = [...note.attachments];
-    for (const file of fileArray) {
-      try {
-        const fileName = file.name;
-        const dataUrl = await compressImageFile(file);
-        added.push({ id: generateId('img'), type: 'image', dataUrl, name: fileName });
-      } catch {
-        // Skip invalid image
+    setUploadingImages(true);
+
+    const created: NoteAttachment[] = [];
+    let failedCount = 0;
+
+    try {
+      for (const file of fileArray) {
+        try {
+          const fileName = file.name || `immagine-${Date.now()}.jpg`;
+          const dataUrl = await compressImageFile(file);
+          created.push({ id: generateId('img'), type: 'image', dataUrl, name: fileName });
+        } catch {
+          failedCount++;
+        }
       }
+
+      if (created.length > 0) {
+        onAddAttachments(targetNoteId, created);
+        scrollBodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      if (failedCount > 0) {
+        onShowToast(
+          created.length > 0
+            ? `${created.length} immagini caricate, ${failedCount} non supportate`
+            : 'Impossibile caricare l’immagine selezionata'
+        );
+      } else if (created.length > 0) {
+        onShowToast(created.length === 1 ? 'Immagine aggiunta' : `${created.length} immagini aggiunte`);
+      }
+    } finally {
+      setUploadingImages(false);
+      inputEl.value = '';
     }
-    patch({ attachments: added });
   };
 
   const handleCopyContent = async () => {
@@ -215,10 +251,7 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
         accept="image/*"
         multiple
         className="hidden"
-        onChange={(e) => {
-          handleImageUpload(e.target.files);
-          e.target.value = '';
-        }}
+        onChange={handleImageUpload}
       />
 
       <div
@@ -235,24 +268,28 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
         </div>
 
         {/* Scrollable body */}
-        <div className="flex-1 overflow-y-auto">
-          {/* Attachments strip */}
-          {note.attachments.length > 0 && (
+        <div ref={scrollBodyRef} className="flex-1 overflow-y-auto">
+          {/* Visual Attachments strip */}
+          {(visualAttachments.length > 0 || uploadingImages) && (
             <div className="p-4 pb-0 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {note.attachments.map((att) => (
+              {visualAttachments.map((att) => (
                 <div
                   key={att.id}
-                  className="relative group rounded-xl overflow-hidden border border-[#00F0FF]/25 bg-black"
+                  className="relative group rounded-xl overflow-hidden border border-[#00F0FF]/25 bg-[#05080C]"
                 >
                   <img
                     src={att.dataUrl}
                     alt={att.type === 'drawing' ? 'Disegno' : 'Immagine allegata'}
-                    className="w-full max-h-60 object-contain bg-black"
+                    onClick={() => setLightboxUrl(att.dataUrl)}
+                    className={`w-full object-contain bg-[#05080C] block cursor-zoom-in ${
+                      att.type === 'drawing' ? 'h-72 sm:h-80' : 'h-48 sm:h-52'
+                    }`}
                   />
                   <div className="absolute top-2 right-2 flex items-center gap-1.5 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                     <button
                       type="button"
-                      onClick={async () => {
+                      onClick={async (ev) => {
+                        ev.stopPropagation();
                         const outcome = await exportAttachmentImage(att);
                         if (outcome === 'shared') {
                           onShowToast('File pronto per salvataggio o condivisione');
@@ -273,11 +310,12 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
                     {!note.trashed && (
                       <button
                         type="button"
-                        onClick={() =>
+                        onClick={(ev) => {
+                          ev.stopPropagation();
                           patch({
                             attachments: note.attachments.filter((item) => item.id !== att.id),
-                          })
-                        }
+                          });
+                        }}
                         aria-label="Rimuovi allegato"
                         title="Rimuovi allegato"
                         className="h-9 w-9 rounded-xl bg-black/85 text-[#FF8A4C] inline-flex items-center justify-center"
@@ -287,6 +325,44 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
                     )}
                   </div>
                 </div>
+              ))}
+              {uploadingImages && (
+                <div className="h-48 sm:h-52 rounded-xl border border-dashed border-[#00F0FF]/45 bg-[#050A0F] flex flex-col items-center justify-center gap-2 text-xs text-[#00F0FF]">
+                  <span className="w-6 h-6 rounded-full border-2 border-[#00F0FF] border-t-transparent animate-spin" />
+                  <span>Caricamento immagine…</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Audio Attachments list */}
+          {audioAttachments.length > 0 && (
+            <div className="px-4 pt-4 space-y-2">
+              {audioAttachments.map((att) => (
+                <AudioAttachmentPlayer
+                  key={att.id}
+                  attachment={att}
+                  onDownload={async () => {
+                    const outcome = await exportAttachmentImage(att);
+                    if (outcome === 'shared') {
+                      onShowToast('Audio pronto per salvataggio o condivisione');
+                    } else if (outcome === 'saved-documents') {
+                      onShowToast('Audio salvato in Documenti/RayDNotes');
+                    } else if (outcome === 'downloaded') {
+                      onShowToast('Registrazione vocale scaricata');
+                    } else if (outcome === 'error') {
+                      onShowToast('Errore durante il salvataggio dell’audio');
+                    }
+                  }}
+                  onRemove={
+                    !note.trashed
+                      ? () =>
+                          patch({
+                            attachments: note.attachments.filter((item) => item.id !== att.id),
+                          })
+                      : undefined
+                  }
+                />
               ))}
             </div>
           )}
@@ -694,16 +770,14 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
 
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    const targetNoteId = note.id;
                     onOpenDrawing((dataUrl) => {
-                      patch({
-                        attachments: [
-                          ...note.attachments,
-                          { id: generateId('drw'), type: 'drawing', dataUrl },
-                        ],
-                      });
-                    })
-                  }
+                      onAddAttachments(targetNoteId, [
+                        { id: generateId('drw'), type: 'drawing', dataUrl },
+                      ]);
+                    });
+                  }}
                   title="Aggiungi disegno"
                   className="min-h-[42px] min-w-[42px] sm:min-h-0 sm:min-w-0 sm:h-9 sm:w-9 rounded-xl text-[#FF8A4C] hover:text-[#00F0FF] hover:bg-white/5 inline-flex items-center justify-center shrink-0"
                 >
@@ -732,6 +806,19 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
                       } else {
                         patch({ content: note.content ? `${note.content} ${txt}` : txt });
                       }
+                    }}
+                    onAudioRecorded={(audio) => {
+                      onAddAttachments(note.id, [
+                        {
+                          id: generateId('aud'),
+                          type: 'audio',
+                          dataUrl: audio.dataUrl,
+                          name: audio.name,
+                          duration: audio.duration,
+                        },
+                      ]);
+                      scrollBodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+                      onShowToast('Nota vocale salvata nella nota');
                     }}
                   />
                 </div>
@@ -960,6 +1047,35 @@ export const NoteEditorModal: React.FC<NoteEditorModalProps> = ({
           )}
         </div>
       </div>
+
+      {/* Fullscreen image preview lightbox */}
+      {lightboxUrl && (
+        <div
+          className="fixed inset-0 z-[70] bg-black/95 flex items-center justify-center p-4"
+          onClick={(e) => {
+            e.stopPropagation();
+            setLightboxUrl(null);
+          }}
+        >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxUrl(null);
+            }}
+            aria-label="Chiudi anteprima immagine"
+            className="absolute top-[max(1rem,var(--safe-area-inset-top,env(safe-area-inset-top,0px)))] right-4 h-11 w-11 rounded-2xl bg-[#0A1016] border border-[#00F0FF]/40 text-[#00F0FF] inline-flex items-center justify-center"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <img
+            src={lightboxUrl}
+            alt="Anteprima immagine a schermo intero"
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-full max-h-[88dvh] object-contain rounded-xl"
+          />
+        </div>
+      )}
     </div>
   );
 };

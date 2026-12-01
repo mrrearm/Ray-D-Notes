@@ -50,7 +50,7 @@ const FILTER_TABS: { key: NoteFilterType; label: string }[] = [
   { key: 'all', label: 'Tutte' },
   { key: 'checklist', label: 'Liste' },
   { key: 'reminders', label: 'Promemoria' },
-  { key: 'attachments', label: 'Immagini e disegni' },
+  { key: 'attachments', label: 'Media e audio' },
   { key: 'locked', label: 'Protette' },
 ];
 
@@ -295,6 +295,21 @@ export default function App() {
 
   const handleUpdateNote = (updated: Note) => {
     setNotes((prev) => prev.map((n) => (n.id === updated.id ? updated : n)));
+  };
+
+  const handleAddAttachments = (noteId: string, newAttachments: NoteAttachment[]) => {
+    if (newAttachments.length === 0) return;
+    setNotes((prev) =>
+      prev.map((n) =>
+        n.id === noteId
+          ? {
+              ...n,
+              attachments: [...n.attachments, ...newAttachments],
+              updatedAt: Date.now(),
+            }
+          : n
+      )
+    );
   };
 
   const handleOpenNote = (note: Note) => {
@@ -623,9 +638,9 @@ export default function App() {
     }
 
     return (
-      <div className="columns-1 sm:columns-2 xl:columns-3 2xl:columns-4 gap-3 sm:gap-4 space-y-3 sm:space-y-4">
+      <div className="flex flex-col gap-3 sm:block sm:columns-2 xl:columns-3 2xl:columns-4 sm:gap-4">
         {items.map((note) => (
-          <div key={note.id} className="break-inside-avoid">
+          <div key={note.id} className="break-inside-avoid sm:mb-4">
             <NoteCard
               note={note}
               isSelected={selectedIds.includes(note.id)}
@@ -765,6 +780,7 @@ export default function App() {
               forceExpandSignal={composerSignal}
               onCreateNote={handleCreateNote}
               onOpenDrawing={openDrawingTool}
+              onShowToast={(msg) => showToast(msg)}
             />
           )}
 
@@ -1030,6 +1046,7 @@ export default function App() {
         labels={labels}
         onClose={() => setEditingNoteId(null)}
         onUpdate={handleUpdateNote}
+        onAddAttachments={handleAddAttachments}
         onAddLabel={handleAddLabel}
         onArchive={handleArchive}
         onDuplicate={handleDuplicate}

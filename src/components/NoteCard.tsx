@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Archive,
   ArchiveRestore,
@@ -6,6 +6,7 @@ import {
   Check,
   CheckSquare,
   Copy,
+  Image as ImageIcon,
   Lock,
   Palette,
   Pin,
@@ -16,6 +17,7 @@ import {
 import { NOTE_COLORS, NOTE_COLOR_LIST } from '../constants/theme';
 import { Note, NoteColorKey } from '../types/note';
 import { formatRelativeDate, formatReminder } from '../utils/storage';
+import { AudioAttachmentPlayer } from './AudioAttachmentPlayer';
 import { MarkdownView } from './MarkdownView';
 
 interface NoteCardProps {
@@ -57,6 +59,14 @@ export const NoteCard: React.FC<NoteCardProps> = ({
 }) => {
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [imgError, setImgError] = useState(false);
+
+  const visualAttachments = note.attachments.filter((a) => a.type !== 'audio');
+  const audioAttachments = note.attachments.filter((a) => a.type === 'audio');
+  const firstAttachment = visualAttachments[0];
+  useEffect(() => {
+    setImgError(false);
+  }, [firstAttachment?.dataUrl]);
 
   const theme = NOTE_COLORS[note.color] || NOTE_COLORS.obsidian;
   const reminderInfo = formatReminder(note.reminder);
@@ -108,20 +118,30 @@ export const NoteCard: React.FC<NoteCardProps> = ({
       </button>
 
       {/* Top attachment preview (if unlocked) */}
-      {!note.locked && note.attachments.length > 0 && (
-        <div className="overflow-hidden rounded-t-[15px] border-b border-white/[0.08] bg-black">
-          <img
-            src={note.attachments[0].dataUrl}
-            alt={
-              note.attachments[0].type === 'drawing'
-                ? 'Disegno nella nota'
-                : 'Immagine nella nota'
-            }
-            className="w-full max-h-52 object-cover block"
-          />
-          {note.attachments.length > 1 && (
+      {!note.locked && firstAttachment && (
+        <div className="overflow-hidden rounded-t-[15px] border-b border-white/[0.08] bg-[#05080C] transform-gpu">
+          {imgError ? (
+            <div className="w-full h-32 flex items-center justify-center gap-2 text-xs text-[#FF8A4C] bg-[#06090D]">
+              <ImageIcon className="w-4 h-4" />
+              <span>Anteprima immagine non disponibile</span>
+            </div>
+          ) : (
+            <img
+              src={firstAttachment.dataUrl}
+              alt={
+                firstAttachment.type === 'drawing'
+                  ? 'Disegno nella nota'
+                  : 'Immagine nella nota'
+              }
+              onError={() => setImgError(true)}
+              className={`w-full h-44 sm:h-48 block bg-[#05080C] ${
+                firstAttachment.type === 'drawing' ? 'object-contain' : 'object-cover'
+              }`}
+            />
+          )}
+          {visualAttachments.length > 1 && (
             <div className="px-3 py-1 text-[11px] font-mono tabular-nums text-[#00F0FF] bg-[#06090D]">
-              +{note.attachments.length - 1} altri allegati
+              +{visualAttachments.length - 1} altri allegati
             </div>
           )}
         </div>
@@ -221,6 +241,20 @@ export const NoteCard: React.FC<NoteCardProps> = ({
           </div>
         ) : (
           note.content && <MarkdownView text={note.content} compact />
+        )}
+
+        {/* Inline playable audio notes (if unlocked) */}
+        {!note.locked && audioAttachments.length > 0 && (
+          <div className="space-y-1.5 pt-0.5">
+            {audioAttachments.slice(0, 2).map((att) => (
+              <AudioAttachmentPlayer key={att.id} attachment={att} compact />
+            ))}
+            {audioAttachments.length > 2 && (
+              <p className="text-[11px] font-mono tabular-nums text-[#00F0FF]">
+                +{audioAttachments.length - 2} altre note vocali
+              </p>
+            )}
+          </div>
         )}
 
         {/* Quiet unboxed metadata line */}
