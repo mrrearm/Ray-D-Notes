@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="cyanStroke" x1="120" y1="108" x2="392" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3BF5FF" />
+      <stop offset="55%" stop-color="#00F0FF" />
+      <stop offset="100%" stop-color="#00C4E0" />
+    </linearGradient>
+    <linearGradient id="peachAccent" x1="286" y1="108" x2="394" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFA56E" />
+      <stop offset="100%" stop-color="#FF7838" />
+    </linearGradient>
+    <linearGradient id="peachBar" x1="176" y1="240" x2="322" y2="332" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9E66" />
+      <stop offset="100%" stop-color="#FF7E3E" />
+    </linearGradient>
+    <radialGradient id="subtleGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.14" />
+      <stop offset="65%" stop-color="#00F0FF" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Pure pitch-black full-bleed background -->
+  <rect width="512" height="512" fill="#000000" />
+  <circle cx="256" cy="256" r="215" fill="url(#subtleGlow)" />
+
+  <!-- Outer geometric D-shaped note page silhouette in electric cyan -->
+  <path
+    d="M144 114 H284 L382 212 V256 C382 344 316 398 228 398 H144 C133 398 124 389 124 378 V134 C124 123 133 114 144 114 Z"
+    fill="#070B10"
+    stroke="url(#cyanStroke)"
+    stroke-width="22"
+    stroke-linejoin="round"
+  />
+
+  <!-- Vivid peach folded top-right corner -->
+  <path
+    d="M284 114 L382 212 H308 C294.7 212 284 201.3 284 188 V114 Z"
+    fill="url(#peachAccent)"
+  />
+
+  <!-- Crisp cyan inner fold rim highlight -->
+  <path
+    d="M284 114 V188 C284 201.3 294.7 212 308 212 H382"
+    stroke="#00F0FF"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Stylized horizontal note lines in vivid peach -->
+  <rect x="174" y="232" width="144" height="22" rx="11" fill="url(#peachBar)" />
+  <rect x="174" y="276" width="124" height="22" rx="11" fill="url(#peachBar)" />
+  <rect x="174" y="320" width="84" height="22" rx="11" fill="#00F0FF" />
+
+  <!-- Subtle radiant cyan accent dot / ray spark -->
+  <circle cx="290" cy="331" r="11" fill="#FF8A4C" />
+</svg>
